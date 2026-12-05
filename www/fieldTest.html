@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+		<title>AIR worlds
+
+		</title>
+		<script src="js/lib/phaser387.min.js"></script>
+		<script src="js/lib/dat.gui.min.js"></script>
+		<script src="js/helpers.js"></script>
+		<script src="js/lib/perlin.js"></script>
+		<script src="js/isleworld.js"></script>
+		<script src="js/fieldcreator.js"></script>
+    </head>
+<body>
+
+<canvas id="testc"></canvas>
+
+<div style="position: absolute; right: 0; bottom: 0">
+	[T] -> generate data<br/>
+	[B] -> show below zeros (after 1st pressing T)<br/>
+	[C] -> show clearingpoints (after 1st pressing T)<br/>
+	[S] -> new random seed ; [H] -> hide GUI 
+</div>
+
+<script>
+
+	let mode = "WORLD";
+
+	let scale = mode == "WORLD" ? 8 : 1;
+	let radial = mode == "WORLD"? false: true;
+
+	let canvas = document.getElementById("testc");
+	canvas.style.transformOrigin = "left top";
+	canvas.style.transform = "scale("+ scale + ")";
+	canvas.ZEPscale = scale;
+	canvas.ZEPscales = [.25, .5, 1, 2, 3, 4];
+
+
+
+	let groves = {"gridSizeX":35,"options":{"incMin":0.38,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.008,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.76,"below":0.05,"above":0.1,"hiBottom":0.03,"hiTop":1,"shift":-0.1,"skipNeighbor":2,"thinOnesRange":0,"lowsThresh":0,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":0,"min3PerRow":0,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":0.78,"belowZeroPow":0.32,"belowZeroMult":9.9,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0,"skipKeepWhich":0,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":2,  "useRemap": 0}
+	let useRemap = false;
+
+	//red (2s) as empty
+	//use switch map
+	groves = {"gridSizeX":35,"options":{"incMin":0.38,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.024,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.18,"below":0.43,"above":0.52,"hiBottom":0,"hiTop":1,"shift":0.01,"skipNeighbor":3,"thinOnesRange":0,"lowsThresh":0.41000000000000003,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":2,"min3PerRow":0,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":2.42,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.04,"skipKeepWhich":4,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":2, "useRemap": 1}
+	useRemap = true;
+
+
+	//also try this: shades of grey, but missing inter arch islands
+	groves = {"gridSizeX":35,"options":{"incMin":0.38,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.01,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.18,"below":0.27,"above":0.87,"hiBottom":0.71,"hiTop":1,"shift":0.25,"skipNeighbor":3,"thinOnesRange":0,"lowsThresh":0.27,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":0,"min3PerRow":0,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":2.42,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.2,"skipKeepWhich":4,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3, "useRemap": 1}
+
+	//different approach
+	groves = {"gridSizeX":35,"options":{"incMin":0.075,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.019,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.6,"below":0.35000000000000003,"above":0.24,"hiBottom":0.71,"hiTop":1,"shift":0.25,"skipNeighbor":0,"thinOnesRange":0,"lowsThresh":0.33,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":0,"min3PerRow":0,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":0.96,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.2,"skipKeepWhich":4,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":1,  "useRemap": 1}
+
+	//good for tracking 1 sprite per grid
+	groves = {"gridSizeX":35,"options":{"incMin":0.195,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.029,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.2,"below":0.63,"above":0.77,"hiBottom":0.04,"hiTop":1,"shift":-0.29,"skipNeighbor":2,"thinOnesRange":0,"lowsThresh":0.42,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":3,"min3PerRow":0,"keep3s":0,"isolate3dist":2,"power1":1.84,"power2":1.6,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.02,"skipKeepWhich":4,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3,"useRemap":1}
+
+	//VERY GOOD per Sprite style; with red as tall isles,
+	groves = {"gridSizeX":35,"options":{"incMin":0.28,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.036000000000000004,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":2,"below":0.09,"above":0.79,"hiBottom":0.03,"hiTop":0.44,"shift":-0.29,"skipNeighbor":2,"thinOnesRange":0,"lowsThresh":0.59,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":2,"min3PerRow":4,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":3.2600000000000002,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.09,"skipKeepWhich":1,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3,"useRemap":1}
+
+
+	groves = {"gridSizeX":35,"options":{"incMin":0.045,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.013000000000000001,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":2.16,"below":0.39,"above":0.7000000000000001,"hiBottom":0.03,"hiTop":0.44,"shift":-0.29,"skipNeighbor":2,"thinOnesRange":0,"lowsThresh":0.58,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":2,"min3PerRow":4,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":2.64,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.09,"skipKeepWhich":1,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3,"useRemap":1}
+
+
+	let maybe = {"gridSizeX":35,"options":{"incMin":0.06,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.017,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":2.18,"below":0.39,"above":0.7000000000000001,"hiBottom":0.03,"hiTop":0.44,"shift":-0.29,"skipNeighbor":2,"thinOnesRange":0,"lowsThresh":0.6,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":2,"min3PerRow":4,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":4.26,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.09,"skipKeepWhich":1,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3,"useRemap":1}
+
+
+	groves = {"gridSizeX":35,"options":{"incMin":0.025,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.013000000000000001,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":2.06,"below":0.36,"above":0.98,"hiBottom":0.03,"hiTop":0.44,"shift":-0.23,"skipNeighbor":5,"thinOnesRange":0,"lowsThresh":0.53,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":2,"min3PerRow":4,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":2.3000000000000003,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0.03,"skipKeepWhich":1,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":5,"useRemap":1}
+
+	if(mode == "WORLD"){
+
+		groves = {"gridSizeX":35,"options":{"incMin":0.14,"incY":0.4,"incMax":0.15,"skipNeighbor":0},"options2":{"incMin":0.088,"incY":0.1,"incMax":0.15,"skipNeighbor":0},"power":1.12,"below":0,"above":0.99,"hiBottom":0.04,"hiTop":0.13,"shift":-0.45,"skipNeighbor":5,"thinOnesRange":0,"lowsThresh":0.19,"thin2Thresh":0,"min2PerRow":0,"thin3Thresh":8,"min3PerRow":12,"keep3s":0,"isolate3dist":0,"power1":1.84,"power2":0.72,"belowZeroPow":0.32,"belowZeroMult":0,"belowZeroInc":0.015,"BZbelow":0.05,"BZkeepNthRows":2,"BZskipNeighbor":1,"skipKeepChance":0,"skipKeepWhich":0,"clearBZNearVal":9,"clearBZNearValSize":2,"lowerBZValNear":5,"keepRows":3,"useRemap":1}
+	}
+	
+	let gridSizeX = mode == "WORLD" ? 100 : 800;
+	let gridSizeY = mode == "WORLD" ? 50 : 800;
+
+	let config = groves;
+
+	IsleWorld.init(gridSizeX, gridSizeY, groves);
+
+
+
+	function testBelowZero(){
+		sky.invert(belowZero, -config.shift);
+
+		sky.setParams({
+				incMin: config.belowZeroInc,
+				incMax: config.belowZeroInc, 
+				incY: 0,
+				skipNeighbor: 0
+			}); 
+		let nugrid = [];
+		let seed = .7124
+		sky.build(nugrid, seed);
+		sky.multiply(belowZero, nugrid);
+
+		for(let y=0;y<belowZero.length;y++){
+			for(let x=0;x<belowZero[y].length; x++){
+				let val = belowZero[y][x];
+				belowZero[y][x] = Math.pow(val * config.belowZeroMult, config.belowZeroPow);
+			}
+		}
+
+		sky.valRange(belowZero, config.BZbelow, 1);
+
+		sky.keepNthRows(belowZero, config.BZkeepNthRows);
+		sky.skipNeighbors(belowZero, config.BZskipNeighbor);
+		let counts = sky.normalize(belowZero, true);
+		if(config.clearBZNearVal > 0) sky.changeValNearVal(belowZero, config.clearBZNearVal, config.lowerBZValNear, config.clearBZNearValSize);
+console.log(counts);
+
+console.log(`
+//1 RED
+//2 RED
+//3 ORANGE
+//4 ORANGE
+//5 YELLOW
+//6 FUCHSIA
+//7 WHITE
+//8 GREEN
+//9 BLACK
+//10 BLACK
+`);
+		sky.visualize(belowZero, canvas,
+		[{r:0, g:0, b:255}, 
+			{r:255, g:0, b: 0}, //1 RED
+			{r:255, g:0, b:0}, //2  RED
+			{r:255, g:200, b:0}, //3 ORANGE
+			{r:255, g:200, b:0}, //4 ORANGE
+			{r:255, g:255, b:0}, //5 YELLOW
+			{r:255, g:0, b:255}, //6 FUCHSIA
+			{r:255, g:255, b:255}, //7 WHITE
+ 			{r:0, g:255, b:0}, //8  GREEN
+			{r:0, g:0, b:0}, //9 BLACK
+			{r:0, g:0, b:0}, //10 BLACK
+		]);
+	}
+
+
+
+	gui = new dat.GUI();
+	gui.width = 900;
+	let f1 = gui.addFolder("NOISE1");
+	f1.add(config, "gridSizeX").min(10).max(70).step(1).listen();
+	f1.add(config.options, "incMin").min(0).max(.5).step(0.005).listen();
+	f1.open();
+
+	let f2 = gui.addFolder("NOISE2");
+	f2.add(config.options2, "incMin").min(0).max(.1).step(0.001).listen();
+	f2.open();
+
+	let f3 = gui.addFolder("POST PROC");
+	f3.add(config, "power").min(0).max(8).step(0.02).listen();
+	f3.add(config, "power2").min(0).max(8).step(0.02).listen();
+	f3.add(config, "lowsThresh").min(0).max(1).step(0.01).listen();
+	f3.open();
+	f3 = gui.addFolder("BELOW -> 0");
+	f3.add(config, "below").min(0).max(1).step(0.01).listen();
+	f3.open();
+
+	f3 = gui.addFolder("ABOVE -> 2");
+	f3.add(config, "above").min(0).max(1).step(0.01).listen();
+	f3.open();
+
+	f3 = gui.addFolder("MORE");
+	f3.add(config, "shift").min(-1).max(1).step(0.01).listen();
+	f3.add(config, "hiBottom").min(0).max(1).step(0.01).listen();
+	f3.add(config, "hiTop").min(0).max(1).step(0.01).listen();
+	f3.add(config, "keepRows").min(0).max(9).step(1).listen();
+	f3.add(config, "min2PerRow").min(0).max(12).step(1).listen();
+	f3.add(config, "thin2Thresh").min(0).max(15).step(1).listen();
+	f3.add(config, "min3PerRow").min(0).max(12).step(1).listen();
+	f3.add(config, "thin3Thresh").min(0).max(15).step(1).listen();
+	f3.add(config, "isolate3dist").min(0).max(15).step(1).listen();
+	f3.add(config, "keep3s").min(0).max(1).step(1).listen();
+	f3.add(config, "skipNeighbor").min(0).max(10).step(1).listen();
+	f3.add(config, "skipKeepChance").min(0).max(1).step(.01).listen();
+	f3.add(config, "skipKeepWhich").min(0).max(10).step(1).listen();
+	f3.add(config, "useRemap").min(0).max(1).step(1).listen();
+	f3.open();
+
+	f3 = gui.addFolder("BelowZero");
+	f3.add(config, "belowZeroMult").min(0).max(20).step(0.1).listen();
+	f3.add(config, "belowZeroPow").min(0).max(4).step(0.01).listen();
+	f3.add(config, "belowZeroInc").min(0).max(.5).step(0.005).listen();
+	f3.add(config, "BZbelow").min(0).max(1).step(.01).listen();
+	f3.add(config, "BZskipNeighbor").min(0).max(10).step(1).listen();
+	f3.add(config, "BZkeepNthRows").min(0).max(10).step(1).listen();
+	f3.add(config, "clearBZNearVal").min(0).max(20).step(1).listen();
+	f3.add(config, "lowerBZValNear").min(0).max(10).step(1).listen();
+	f3.add(config, "clearBZNearValSize").min(0).max(10).step(1).listen();
+
+
+	let guiEl = document.querySelector(".dg.main");
+
+	let seed = .1235366236;
+
+	window.addEventListener("keyup", (e)=>{
+		if(e.key == "t"){
+			IsleWorld.create(seed, canvas, radial);
+console.log(JSON.stringify(config));
+		}
+
+		else if(e.key == "a"){
+			IsleWorld.pregenHorizon();
+		}
+
+		else if(e.key == "c"){
+			this.testClearings();
+		}
+
+		else if(e.key == "b"){
+			this.testBelowZero();
+		}
+
+		else if(e.key == "s"){
+			seed = Math.random();
+			IsleWorld.create(seed, canvas, radial);
+console.log(JSON.stringify(config));
+		}
+
+		else if(e.key == "h"){
+			if(guiEl.style.display == "hidden") guiEl.style.display == "block";
+			else guiEl.style.display = "hidden";
+		}
+
+		else if(e.key == "="){
+			if(canvas.ZEPscale < canvas.ZEPscales.length -1){
+				canvas.ZEPscale++;
+				canvas.style.transform = "scale(" + canvas.ZEPscales[canvas.ZEPscale] + ")";
+			}
+		}
+
+		else if(e.key == "-" && canvas.ZEPscale > 0){
+			canvas.ZEPscale--;
+			canvas.style.transform = "scale(" + canvas.ZEPscales[canvas.ZEPscale] + ")";
+		}
+
+	});
+
+
+</script>
+</body>
+</html>

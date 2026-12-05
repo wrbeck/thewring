@@ -1,0 +1,16 @@
+
+
+let UsablesFactory = {
+
+	create(){
+
+		return {
+			
+
+
+		}
+
+	}
+
+	
+}

@@ -1,0 +1,116 @@
+{ "frames": {
+   "0": {
+    "frame": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "1": {
+    "frame": { "x": 17, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "2": {
+    "frame": { "x": 34, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "3": {
+    "frame": { "x": 51, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "4": {
+    "frame": { "x": 68, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "5": {
+    "frame": { "x": 85, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "6": {
+    "frame": { "x": 102, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "7": {
+    "frame": { "x": 119, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "8": {
+    "frame": { "x": 136, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "9": {
+    "frame": { "x": 153, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "10": {
+    "frame": { "x": 170, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   },
+   "11": {
+    "frame": { "x": 187, "y": 0, "w": 17, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 17, "h": 22 },
+    "sourceSize": { "w": 17, "h": 22 },
+    "duration": 80
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.2.33",
+  "image": "char-run2.png",
+  "format": "RGBA8888",
+  "size": { "w": 204, "h": 22 },
+  "scale": "1",
+  "frameTags": [
+	{ "name": "run", "from": 0, "to": 11, "direction": "forward" }
+  ],
+  "layers": [
+   { "name": "Layer 1", "opacity": 255, "blendMode": "normal" },
+   { "name": "Layer 2", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

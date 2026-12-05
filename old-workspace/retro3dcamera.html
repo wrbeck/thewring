@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="snow/www/js/phaser3.5.2.min.js"></script>
+</head>
+<body>
+
+<script>
+    var config = {
+        type: Phaser.AUTO,
+        width: 800,
+        height: 600,
+		backgroundColor: 0xf0f0f0,
+        physics: {
+/*            default: 'arcade',
+            arcade: {
+                gravity: { y: 200 }
+            }
+*/
+		},
+        scene: {
+            preload: preload,
+            create: create,
+			update: update,
+        }
+    };
+
+    var game = new Phaser.Game(config);
+
+    function preload ()
+    {
+        this.load.setBaseURL('http://labs.phaser.io');
+
+        this.load.image('sky', 'assets/skies/space3.png');
+        this.load.image('logo', 'assets/sprites/phaser3-logo.png');
+        this.load.image('red', 'assets/particles/red.png');
+    }
+
+    function create ()
+    {
+        let bg = this.add.image(400, 300, 'sky');
+		bg.alpha = .3;
+
+		this.Cam = new Faux3DCam(this, this.cameras.main);
+
+		let obj = new Faux3DObject(this, 30, 0, 1);
+		let o = this.add.ellipse(obj.x + game.config.width * .5, obj.y + game.config.height * .5, 5, 5, 0xff0000);
+		o.setDepth(9999999);
+this.obj = obj;
+		this.Cam.add(obj);
+		this.obj.body.alpha = .5;
+
+		obj = new Faux3DObject(this, 60, 0, 1);
+		o = this.add.ellipse(obj.x + game.config.width * .5, obj.y + game.config.height * .5, 5, 5, 0xff0000);
+		o.setDepth(9999999);
+		obj.body.setFillStyle(0xff3311);
+		this.Cam.add(obj);
+
+		let left = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
+		left.onDown = () => {
+			this.Cam.heading -= .1;
+		}
+
+		let right = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+		right.onDown = () => {
+			this.Cam.heading += .1;
+		}
+
+		let fwd = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.W);
+		fwd.onDown = () => {
+			this.Cam.forward(.5);
+		}
+
+		let back = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S);
+		back.onDown = () => {
+			this.Cam.forward(-.5);
+		}
+
+		this.c = this.add.polygon(0,0, "0 0 10 4 0 8", 0x0000ff, .5);
+		this.c.setDepth(9999999);
+	}
+
+
+	function update(t, dt){
+		this.Cam.update(t, dt);
+		this.c.rotation = this.Cam.heading;
+		this.c.setPosition(this.Cam.position.x + game.config.width * .5, this.Cam.position.y + game.config.height * .5);
+	}
+
+
+
+	class Faux3DObject {
+
+		/*
+			x, y, are starting world coords
+			scale is how much to scale sprite at dist of 10 units from cam
+		*/
+		constructor(scene, x, y, scale){
+			this.x = x; //these are the world coords, not screen
+			this.y = y;
+			this.scale = scale;
+
+			this.body = scene.add.rectangle(0, 0, 80, 200, 0xffffff);
+
+			this.body.setScale(scale);
+			this.altitude = 0;
+			this.offScreen = false;
+		}
+
+		setOffScreen(){
+			if(this.offScreen) return;
+			this.offScreen = true;
+			this.body.setVisible(false);
+		}
+		setOnScreen(){
+			if(!this.offScreen) return;
+			this.offScreen = false;
+			this.body.setVisible(true);
+		}
+
+		updateVisuals(screenX, screenY, scale, depth){
+			this.body.setDepth(depth);
+			this.body.setScale(scale * this.scale);
+			this.body.setPosition(screenX, screenY);
+		}
+
+		update(t, dt){
+		}
+	}
+
+
+
+
+	/*
+
+		all objects are thought of as being in x/y plane, looking top down, with pos X heading right, pos Y heading down
+		alt is the 3rd axis
+
+		we set an object that is distance of 10 world units to its full scale.
+
+	*/
+
+	class Faux3DCam {
+
+		constructor(scene, cam, config = {}){
+			this.cycle = 0;
+
+			let defaultConfig = {
+				fov: Math.PI, //field of view, total edge to edge
+				horizon: 100, //distance in world (non-screen) units to horizon
+			}
+
+			for (let [key, value] of Object.entries(defaultConfig)) {
+				if(typeof config[key] == "undefined"){
+					config[key] = value;
+				}
+			}
+
+			this.cfg = config;
+			this.scene = scene;
+			this.cam = cam;			
+			this.heading = 0; //radians angle
+			this.headingV = new Phaser.Math.Vector2();
+			this.position = new Phaser.Math.Vector2();
+			this.altitude = 0;
+			this.cfg.fovHalf = this.cfg.fov * .5;
+			this.cfg.fovInv = Math.PI / this.cfg.fov;
+			this.cfg.horizonSq = this.cfg.horizon * this.cfg.horizon;
+			this.cfg.horizonSqInv = 1/this.cfg.horizonSq;
+
+			this.objects = [];
+			this.pointer = new Phaser.Math.Vector2();
+			this.getCamDims();
+		}
+
+
+		getCamDims(){
+console.log(this.cam);
+			this.cam.halfWidth = this.cam.width * .5;
+			this.cam.halfHeight = this.cam.height * .5;
+		}
+
+
+		/*
+			all objects must have an x, y, alt and heading vector2
+		*/
+		add(obj){
+			this.objects.push(obj);
+		}
+
+		forward(amt){
+			this.pointer.copy(this.headingV).setLength(amt);
+			this.position.add(this.pointer);
+		}
+
+
+		getFOV(obj){
+			//first, add the width of the object along the cam's heading,
+			//so that we can find the outermost point of the obj
+			// that might be still be in view
+			//vector point from cam to objs
+			this.pointer.copy(obj);
+			// this.pointer.x += this.headingV.x * 3;
+			// this.pointer.y += this.headingV.y * 3;
+			this.pointer.subtract(this.position);
+
+//optimize: using lengthSq to avoid a sq root
+			let dist = this.pointer.lengthSq();
+
+			let angle = Math.atan2(this.pointer.y, this.pointer.x);
+			return {dist: dist, angle: angle - this.heading};
+		}
+
+
+		update(t, dt, callObjUpdate = true){
+			this.cycle++;
+//optimize: do this only when change?
+			this.heading = Phaser.Math.Angle.Wrap(this.heading);
+			this.headingV.x = Math.cos(this.heading);
+			this.headingV.y = Math.sin(this.heading);
+			this.headingV.normalize();
+
+			for(let i=0;i<this.objects.length;i++){
+				let bearing = this.getFOV(this.objects[i]);
+
+				//beyond view
+				if(bearing.dist > this.cfg.horizonSq) {
+					this.objects[i].setOffScreen();
+					continue;
+				}
+
+				//fix if out of view
+				if(bearing.angle < -this.cfg.fovHalf || bearing.angle > this.cfg.fovHalf) {
+					this.objects[i].setOffScreen();
+					continue;
+				}
+
+				let depth = this.cfg.horizonSq - bearing.dist;
+				let scale = Math.pow((100 / bearing.dist), .5); //100 because we base orig scale when at dist of 10units, but distances are squared
+														//this is also why  we pow .5
+//if(this.cycle % 60 == 1) console.log(scale);									
+				let relAngle = bearing.angle * this.cfg.fovInv;
+				let x = Math.sin(relAngle) * this.cam.halfWidth + this.cam.halfWidth;
+				let y = this.cam.halfHeight;
+				if(callObjUpdate) this.objects[i].updateVisuals(x, y, scale, depth);
+				this.objects[i].setOnScreen();
+			}
+		}
+
+	}
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

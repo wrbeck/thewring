@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+     KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <!--
+        Customize this policy to fit your own app's needs. For more guidance, see:
+            https://github.com/apache/cordova-plugin-whitelist/blob/master/README.md#content-security-policy
+        Some notes:
+            * gap: is required only on iOS (when using UIWebView) and is needed for JS->native communication
+            * https://ssl.gstatic.com is required only on Android and is needed for TalkBack to function properly
+            * Disables use of inline scripts in order to mitigate risk of XSS vulnerabilities. To change this:
+                * Enable inline JS: add 'unsafe-inline' to default-src
+        -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: blob: content:;">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+		<meta name="color-scheme" content="light dark">
+	    <link rel="stylesheet" href="css/index.css">
+	    <link rel="stylesheet" href="css/style.css">
+		<title>Airship</title>
+		<script src="js/lib/phaser381.min.js"></script>
+
+		<script src="js/shader-waterline.js"></script>
+
+		<script src="js/lib/inventory.js"></script>
+		<script src="js/lib/saves.js"></script>
+		<script src="js/lib/perlin.js"></script>
+
+		<script src="js/fieldcreator.js"></script>
+		<script src="js/isleworld.js"></script>
+
+		<!-- <script src="js/gametests.js"></script> -->
+		<script src="js/_shipsSettings.js"></script>
+		<script src="js/biomes.js"></script>
+		<script src="js/helpers.js"></script>
+		<script src="js/usables.js"></script>
+		<script src="js/usables-resources.js"></script>
+		<script src="js/usables-bodies.js"></script>
+		<script src="js/traits.js"></script>
+		<script src="js/object360.js"></script>
+		<script src="js/physobject360.js"></script>
+		<script src="js/phantomObject.js"></script>
+		<script src="js/shipobject.js"></script>
+		<script src="js/camera360.js"></script>
+		<script src="js/clouds.js"></script>
+		<script src="js/fluid.js"></script>
+		<script src="js/waves.js"></script>
+		<script src="js/world.js"></script>
+		<script src="js/weather.js"></script>
+		<script src="js/globe.js"></script>
+
+		<script src="js/components/component.js"></script>
+		<script src="js/components/engine-keel.js"></script>
+		<script src="js/components/anchor.js"></script>
+		<script src="js/components/cannon.js"></script>
+		<script src="js/components/spotbeam.js"></script>
+		<script src="js/components/sails.js"></script>
+		<script src="js/components/rudder.js"></script>
+		<script src="js/components/cardinalpath.js"></script>
+
+		<script src="js/chain-constraints.js"></script>
+		<script src="js/ship.js"></script>
+		<script src="js/char.js"></script>
+		<script src="js/island.js"></script>
+		<script src="js/hoister.js"></script>
+		<script src="js/ui.js"></script>
+		<script src="js/defaultsave.js"></script>
+		<script src="js/zep.js"></script>
+		<script src="js/controls.js"></script>
+		<script src="js/scene.js"></script>
+		<!-- <script src="js/scene-test.js"></script> -->
+		<script src="js/scene-plot.js"></script>
+		<script src="js/scene-globe.js"></script>
+		<script src="js/ships/_grand.js"></script>
+		<script src="js/ships/_gull.js"></script>
+		<script src="js/start.js"></script>
+    </head>
+    <body>
+
+
+		<canvas></canvas>
+
+		<div class="zepInv"  id="zepInv">
+			<div class="zepPanelTabs">
+			</div>
+
+			<div class="zepPanels"></div>
+		</div>
+
+		<template id="zepPanel">
+			<div class="content">
+			</div>
+		</template>
+
+		<template id="zepItem">
+			<img src=""/>
+			<label></label>
+			<span class="count"></span>
+		</template>
+
+	</body>
+
+</html>

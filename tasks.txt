@@ -1,0 +1,43 @@
+SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprites/SHIPNAME.png
+------ use these layer names: bow hull1 hull2 ... stern
+
+
+
+
+::::TO DO::::
+
+- newtonian physics
+
+- compass: instead of wind show direction and mag of motion
+
+
+- move new inventory into this game
+
+
+- rethink noise map: new things from airship like reorbit? 
+
+
+
+
+
+SHIP CLASS: needs methods for using facing or rear-facing sprite variants
+
+
+
+::::SCALE::::
+game renders 1:1, no zoom
+ island masses, clouds ships are doubled
+ when you dock, cam zooms to the  1:1 distance for chars/buildings
+
+
+
+::::faux3d cam tasks::::
+
+  - when docking, fade out all objects between cam and dock/ship
+
+
+
+
+::::OPTIMIZATIONS::::
+
+ look for unnecessary * (game.config.width * .5!!)

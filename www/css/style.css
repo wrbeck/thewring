@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "retro";
+  src: url(../assets/retro-gaming.ttf);
+}
+.zepInv {
+  position: fixed;
+  top: 10%;
+  left: auto;
+  right: 110%;
+  width: 80%;
+  height: 80%;
+  background: rgb(123, 67, 52);
+  color: white;
+  font-family: "retro";
+  font-size: 1vw;
+  box-sizing: border-box;
+  transition: right 0.6s ease;
+}
+
+.zepPanelTabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+}
+
+.zepPanelTab {
+  box-sizing: border-box;
+  background: gray;
+  padding: 0.25vw 1vw;
+}
+
+.zepPanelTab.selected {
+  background: white;
+  color: black;
+}
+
+.zepPanel {
+  box-sizing: border-box;
+  display: none;
+  padding: 1vw;
+  position: relative;
+}
+
+.zepPanel .content {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.zepItemSpot {
+  box-sizing: border-box;
+  width: 9.1vw;
+  height: 12vh;
+  border: 2px solid black;
+  margin: 1px;
+}
+
+.zepItemSpot.hovering {
+  border: 2px solid rgb(0, 179, 255);
+}
+
+.zepItem {
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  padding: 1vw;
+  text-align: center;
+  width: 9.1vw;
+  height: 12vh;
+}
+.zepItem img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  display: block;
+  max-width: 100%;
+  margin: auto;
+}
+
+.zepItem.dragging {
+  z-index: 1000;
+  position: fixed;
+  opacity: 0.6;
+}
+
+.zepInv.open {
+  right: 10%;
+}
+
+/*# sourceMappingURL=style.css.map */

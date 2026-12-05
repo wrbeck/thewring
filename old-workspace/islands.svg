@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   sodipodi:docname="islands.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#9ce6ff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:snap-global="false"
+     inkscape:zoom="0.54929737"
+     inkscape:cx="665.3955"
+     inkscape:cy="630.80586"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g1752"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
+      <path
+         style="opacity:1;fill:#4e4e4e;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 70.565525,139.92686 91.277595,-1.44503 1.20419,5.78011 -5.78011,14.69112 c 0,0 -5.0576,1.68587 -5.0576,3.61257 0,1.9267 -8.42933,24.0838 -8.42933,24.0838 l -11.31939,1.44503 -1.68586,24.80631 -13.9686,16.37698 -0.72252,16.37698 -19.74871,-37.81156 -19.026201,-22.87961 6.743462,-18.78536 c 0,0 -15.41363,-2.40838 -16.37698,-3.85341 -0.963353,-1.44503 -8.429329,-10.35603 -9.633519,-13.9686 -1.20419,-3.61257 12.523573,-8.42933 12.523573,-8.42933 z"
+         id="path857" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 160.59117,140.66628 -3.23567,3.91686 -8.8555,2.55447 -2.89507,14.30505 2.38417,5.10894 -1.19208,11.40998 5.10894,-17.20011 4.25746,-6.98223 c 0,0 2.21387,2.21388 2.38417,1.19209 0.1703,-1.02179 4.59805,-9.5367 3.91686,-10.21789 -0.68119,-0.68119 -1.87328,-4.08716 -1.87328,-4.08716 z"
+         id="path1321" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 68.289563,141.00688 c -1.702982,0 -10.558486,1.19209 -10.558486,1.19209 l -1.021789,3.74655 10.558486,15.32684 c 0,0 -3.065367,-9.1961 -3.065367,-9.87729 0,-0.6812 2.043578,-5.61984 2.384174,-6.30104 0.340598,-0.68119 1.702982,-4.08715 1.702982,-4.08715 z"
+         id="path1653" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 72.717315,163.65653 c 0,0 4.938646,19.2437 5.108945,19.92489 0.1703,0.68119 11.069381,13.96445 11.069381,13.96445 l -7.493119,-15.66743 c 0,0 3.746558,-11.92087 3.576262,-12.60207 -0.170299,-0.68119 -1.021789,-7.49311 -1.021789,-7.49311 l -13.112959,-1.53269 z"
+         id="path1655" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 131.12959,189.20126 c -1.02179,3.74656 -8.17432,17.88131 -9.02581,18.2219 -0.85149,0.3406 -4.08715,3.91686 -3.91685,5.61984 0.17029,1.70298 -1.02179,10.38819 -1.02179,10.38819 l 11.92087,-12.43177 z"
+         id="path1657" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 137.26032,145.09403 -4.93865,16.68923 1.70298,0.68119 -2.72477,19.24369 -1.87328,-17.71101 -4.93864,-7.32282 -3.06537,-10.72879 c 0,0 15.83773,-0.85149 15.83773,-0.85149 z"
+         id="path1661" />
+      <path
+         style="opacity:1;fill:#737373;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+         d="m 105.75516,159.56938 1.19209,18.5625 0.1703,10.55848 -16.178331,-35.59231 c 0,0 -21.627867,-11.92087 -19.584288,-11.58028 2.043578,0.3406 22.138761,2.72477 22.138761,2.72477 l 13.623858,0.85149 -5.96044,6.30104 z"
+         id="path1663" />
+    </g>
+    <path
+       style="opacity:1;fill:#35bd88;fill-opacity:1;stroke-width:1.60252;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       id="path1776"
+       sodipodi:type="arc"
+       sodipodi:cx="154.03468"
+       sodipodi:cy="123.80676"
+       sodipodi:rx="6.556479"
+       sodipodi:ry="6.6416287"
+       sodipodi:start="0"
+       sodipodi:end="6.2804102"
+       sodipodi:open="true"
+       sodipodi:arc-type="arc"
+       d="m 160.59116,123.80676 a 6.556479,6.6416287 0 0 1 -6.55193,6.64163 6.556479,6.6416287 0 0 1 -6.56102,-6.63241 6.556479,6.6416287 0 0 1 6.54283,-6.65083 6.556479,6.6416287 0 0 1 6.5701,6.62318"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#533228;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 154.07609,120.78024 c 0.18063,0.24084 0.84293,4.63613 0.84293,4.63613 l 2.82985,-2.589 -2.34817,3.91361 3.97383,-0.0602 -4.33509,1.80629 -0.36125,5.47906 0.6623,5.0576 -1.08377,-0.12042 -1.02356,-5.17802 0.54189,-5.17801 -4.75655,-1.92671 3.8534,-0.12042 -3.49215,-3.43194 4.51572,2.28796 z"
+       id="path2748"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#35bd88;fill-opacity:1;stroke-width:1.60252;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       id="path4348"
+       sodipodi:type="arc"
+       sodipodi:cx="-72.511024"
+       sodipodi:cy="131.33943"
+       sodipodi:rx="4.509356"
+       sodipodi:ry="4.2999506"
+       sodipodi:start="0"
+       sodipodi:end="6.2804102"
+       sodipodi:open="true"
+       sodipodi:arc-type="arc"
+       d="m -68.001668,131.33943 a 4.509356,4.2999506 0 0 1 -4.506228,4.29995 4.509356,4.2999506 0 0 1 -4.51248,-4.29398 4.509356,4.2999506 0 0 1 4.499966,-4.30591 4.509356,4.2999506 0 0 1 4.518724,4.28801"
+       transform="scale(-1,1)"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#533228;fill-opacity:1;stroke-width:0.282932;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 72.482553,129.37999 c -0.124232,0.15593 -0.579743,3.00155 -0.579743,3.00155 l -1.946289,-1.67618 1.615003,2.53376 -2.733085,-0.039 2.981549,1.16943 0.248458,3.54728 -0.455511,3.27441 0.745386,-0.078 0.703974,-3.35238 -0.372696,-3.35237 3.271417,-1.24739 -2.650256,-0.078 2.401799,-2.22192 -3.105781,1.48128 z"
+       id="path4350"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#35bd88;fill-opacity:1;stroke-width:1.60252;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       id="path4352"
+       sodipodi:type="arc"
+       sodipodi:cx="-89.369682"
+       sodipodi:cy="115.94524"
+       sodipodi:rx="11.493657"
+       sodipodi:ry="11.544529"
+       sodipodi:start="0"
+       sodipodi:end="6.2804102"
+       sodipodi:open="true"
+       sodipodi:arc-type="arc"
+       d="m -77.876025,115.94524 a 11.493657,11.544529 0 0 1 -11.485683,11.54452 11.493657,11.544529 0 0 1 -11.501622,-11.52851 11.493657,11.544529 0 0 1 11.469726,-11.56052 11.493657,11.544529 0 0 1 11.517535,11.51247"
+       transform="scale(-1,1)"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#533228;fill-opacity:1;stroke-width:0.740134;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 89.297108,110.68453 c -0.316648,0.41864 -1.477676,8.05857 -1.477676,8.05857 l -4.960792,-4.50021 4.116395,6.80265 -6.966215,-0.10471 7.599511,3.13969 0.633282,9.52376 -1.161028,8.79115 1.899875,-0.20941 1.794321,-9.00049 -0.949945,-9.00046 8.338345,-3.349 -6.7551,-0.20941 6.12182,-5.96543 -7.916163,3.97695 z"
+       id="path4354"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#c49b72;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 134.74885,124.99491 -0.84294,14.08902 c 0,0 -11.19896,2.5288 -11.56022,1.80628 -0.36126,-0.72251 -3.25131,-14.81153 -3.25131,-14.81153 0,0 6.74346,-13.60735 6.9843,-13.12567 0.24084,0.48167 8.67017,12.0419 8.67017,12.0419 z"
+       id="path4391"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#533228;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 136.79597,125.35616 c -1.08377,-2.28796 -10.35603,-13.84818 -10.35603,-13.84818 l -8.67017,15.77489 0.96335,0.84293 7.46598,-13.84818 10.23561,12.40315 z"
+       id="path4389"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="opacity:1;fill:#805e3c;fill-opacity:1;stroke-width:0.424;stroke-linecap:round;stroke-linejoin:bevel;stroke-dashoffset:2.40378;paint-order:markers fill stroke"
+       d="m 129.81167,139.32477 c -0.12042,-1.80629 -0.24084,-9.03143 -0.24084,-9.03143 l -3.61257,-0.24084 0.48168,11.19897 z"
+       id="path5779"
+       inkscape:export-filename="D:\www\html\dev\phaser\airship\www\assets\island.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+  </g>
+</svg>
