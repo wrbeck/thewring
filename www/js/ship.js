@@ -37,7 +37,8 @@ class Ship extends ShipObject {
 			}
 			else visComp = new Component(this.scene, this);
 			this.updateObjects.push(visComp);
-			if(comp.vis !== undefined) this.updateVisualObjects.push(visComp);
+			let vis = Usables[comp.name].vis;
+			if(vis !== undefined) this.updateVisualObjects.push(visComp);
 			else console.log("No visuals for " + comp.class);
 			visComp.init(comp);
 
@@ -71,29 +72,13 @@ class Ship extends ShipObject {
 
 			else if(comp.class == "AirEngine") this.hasAirEngine = true;
 
-			else if(comp.class == "SeaEngine") this.hasSeaEngine = true;
-
-			else if((comp.category & USABLES_SAIL) == USABLES_SAIL){
-				this.sailUp = false;
-				this.hasSail = true;
-				this.sail = visComp;
-
-			} else if(comp.isHullPart) {
+			else if(comp.isHullPart) {
 				visComp.body.setFrame(visComp.vis.center.frame);
 				this.parts.push(visComp);
 			}
 
 		}
 	}
-
-
-
-
-	// resetVisuals(){
-	// 	this.bow.setFrame(this.specificCfg.bow.center.frame);
-	// 	this.body.setFrame(this.specificCfg.body.center.frame);
-	// 	this.stern.setFrame(this.specificCfg.stern.center.frame);
-	// }
 
 
 

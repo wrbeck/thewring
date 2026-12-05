@@ -49,11 +49,12 @@ console.log("Initializing " + config.name);
 
 
 	createBody(config){
-		if(typeof config.vis == "undefined") return;
-		let img = this.scene.add.image(0, 0, "sprites", config.vis.center.frame);
+		let vis = Usables[config.name].vis;
+		if(typeof vis == "undefined") return;
+		let img = this.scene.add.image(0, 0, "sprites", vis.center.frame);
 		ZEP.toAction(img);
 		this.body = img;
-		this.vis = config.vis;
+		this.vis = vis;
 	}
 
 

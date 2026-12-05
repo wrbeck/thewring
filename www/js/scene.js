@@ -116,7 +116,7 @@ console.log(startingPos);
 
 
 		this.playerShip = new Ship(this, startingPos.x, startingPos.y, this.mainCloudAlt, "modern (bow)");
-		this.playerShip.loadConfig(ShipDefs[ZEP.saves.data.ships[0]]);
+		this.playerShip.loadConfig(ZEP.saves.data.ships[0]);
 		this.playerShip.resetConfig();
 		this.playerShip.buildComponents();
 //		this.playerShip.bobs = true;

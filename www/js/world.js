@@ -25,11 +25,6 @@ class World {
 		this.horizon.scaleY = game.config.height / 512;
 		ZEP.toAction(this.horizon);
 
-		this.bottom = scene.add.tileSprite(0, game.config.height, game.config.width, 256, "sprites", "grey");
-		this.bottom.setDepth(-99888777);
-		this.bottom.setTilePosition(0,0);
-		this.bottom.setOrigin(0, 1);
-		ZEP.toAction(this.bottom);
 
 		// //this is the circle that we check to see if something from world grid needs loading
 		this.nextFreeIslePtr = 0;

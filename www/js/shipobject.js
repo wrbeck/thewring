@@ -38,16 +38,9 @@ class ShipObject extends PhysObject360 {
 		this.povAngle = 0;
 		this.maxSpeed = 0;
 
-		this.hasSeaEngine = false;
-		this.seaEngineOn = false;
 		this.hasAirEngine = false;
 		this.airEngineOn = false;
 		this.hasCannon = false;
-		this.sailUp = false;
-		this.hasSail = false;
-		this.hasSeaEngine = false;
-		this.hasAirEngine = false;
-
 
 		this.anchorageDist = 0;
 		this.anchorageTarget = null;
@@ -142,14 +135,14 @@ class ShipObject extends PhysObject360 {
 		for(let comp of this.specificCfg.components){
 			if(!comp.name || !Usables[comp.name]) continue;
 			
-			let props = Usables[comp.name].repairStates[comp.repairState].props;		
+			let props = Usables[comp.name].repairStates[comp.repairState].props;
+			if(!props) continue;		
 			let propNames = Object.keys(props);
 
 			for(let name of propNames){
 				if(typeof this.props[name] !== "undefined"){
 					this.props[name] += props[name];
 					if(comp.class == "Sail"){
-						this.scene.ui.placeCloseHaulMarkers(props.closeHaulAngle);
 					}
 				}
 			}	
@@ -225,16 +218,6 @@ console.log(impulse);
 
 
 	toggleAirEngine(){
-		if(!this.hasAirEngine) return;
-
-		if(this.airEngineOn){
-			this.airEngineOn = false;
-			this.airEqualization = false;
-		} else {
-			this.seaEngineOn = false;
-			this.airEngineOn = true;
-			if(this.props.airEqualization) this.airEqualization = true;
-		}
 	}
 
 
@@ -272,13 +255,7 @@ console.log(impulse);
 
 	flightUpdate(t, dtms, cycle){
 		this.steer(dtms);
-		if(this.sailUp){
-			let sailPower = this.sail.getPower();
-			this.forwardThrust.setTo(sailPower * dtms, 0);
-			this.forwardThrust.rotate(this.heading);	
-			this.velocity.add(this.forwardThrust);
-	
-		} else this.calcThrust(dtms);
+		this.calcThrust(dtms);
 
 		this.motionHeading = Math.atan2(this.velocity.y, this.velocity.x);
 

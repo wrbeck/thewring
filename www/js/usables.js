@@ -17,25 +17,6 @@ const USABLES_BODY = 2**16;
 
 let Usables = {
 
-	sail1: {
-		label: "Lateen Sail",
-		invType: USABLES_COMPONENT + USABLES_SAIL, desc: "A versatile sail that allows reaching close to the wind.",
-		icon: "", 
-		repairStates: [
-			{ desc: "Humming", props: { forwardAccel: .0000, reverseAccel: .0, closeHaulAngle: .3, power: 2, powerDropExp: 2}}, //fully functioning
-		],
-		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
-	},
-
-
 	engine1: {
 		label: "Engine 1",
 		invType: USABLES_COMPONENT + USABLES_ENGINE, desc: "A basic engine for enginning",
@@ -54,14 +35,6 @@ let Usables = {
 		],
 
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -84,14 +57,6 @@ let Usables = {
 		],
 
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -106,13 +71,6 @@ let Usables = {
 		],
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
 
-		// shift: 0,
-		// depth: -2,
-		// left: {frame: "ships (keelSmallCenter)", offsets: {x: 0, y: 12}}, 
-		// center: {frame: "ships (keelSmallCenter)", offsets: {x: 0, y: 12}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -124,14 +82,6 @@ let Usables = {
 			{ desc: "Glowing", props: { angularAccel: .04, rudderResponsiveness: .001}}, //fully functioning
 		],
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: 0,
-		// depth: -2,
-		// left: {frame: "ships (keelSmallCenter)", offsets: {x: 0, y: 12}}, 
-		// center: {frame: "ships (keelSmallCenter)", offsets: {x: 0, y: 12}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -151,14 +101,6 @@ let Usables = {
 			{ desc: "Humming", props: { forwardAccel: .0008, reverseAccel: .0005}}, //fully functioning
 		],
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -170,15 +112,7 @@ let Usables = {
 		repairStates: [
 			{ desc: "Glowing", props: { }}, //fully functioning
 		],
-		repairsWith: { iron: 1, saffire: 1, copper: 1 },
-
-		// shift: -1.25,
-		// depth: -20,
-		// left: {frame: "tools (cannon)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "tools (cannon)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "tools (cannon)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "tools (cannon)", offsets: {x: 0, y: 5}},
-		// side: {frame: "tools (cannon)", offsets: {x: -4, y: 5}}
+		repairsWith: { iron: 1, saffire: 1, copper: 1 }
 
 	},
 
@@ -194,15 +128,6 @@ let Usables = {
 			{desc: "inoperable", buffs: {forwardAccel: 0, reverseAccel: 0} },
 		],
 		repairsWith: { saffire: 1, copper: 1 },
-
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -215,14 +140,6 @@ let Usables = {
 		repairStates: [
 			{desc: "Slick.", buffs: { maxForwardSpeed: .05} }
 		],
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	},
 
 
@@ -234,14 +151,6 @@ let Usables = {
 		repairStates: [
 			{desc: "Good", buffs: {}}
 		],
-
-		// shift: -1.25,
-		// depth: 2,
-		// left: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// center: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}}, 
-		// front: {frame: "keels (keel)", offsets: {x: 0, y: 5}}, 
-		// centerFront: {frame: "keels (keelCenter)", offsets: {x: 0, y: 5}},
-		// side: {frame: "keels (keelSide)", offsets: {x: -4, y: 5}}
 	}
 
 

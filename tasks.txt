@@ -9,13 +9,17 @@ SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprite
 - newtonian physics
 
 - compass: instead of wind show direction and mag of motion
+		ALSO full on scope
 
 
 - move new inventory into this game
 
+- fix biome sys to really use 
+
 
 - rethink noise map: new things from airship like reorbit? 
 
+- ? use terminal?
 
 
 
