@@ -78,25 +78,25 @@ class PhantomObject {
 
 
 	
-	update(t, dtms, cycle){
+	update(t, dtfac, cycle){
 		if(!this.active) return false;
 
-		this.angularSpeed = Phaser.Math.Clamp(this.angularSpeed + this.angularAccel * dtms, -this.maxAngularSpeed, this.maxAngularSpeed);
-		this.heading += this.angularSpeed * dtms;
+		this.angularSpeed = Phaser.Math.Clamp(this.angularSpeed + this.angularAccel * dtfac, -this.maxAngularSpeed, this.maxAngularSpeed);
+		this.heading += this.angularSpeed * dtfac;
 		
-		this.workingV.setTo(this.thrust * dtms, 0);
+		this.workingV.setTo(this.thrust * dtfac, 0);
 		this.workingV.rotate(this.heading);
 		this.velocity.add(this.workingV);
 		this.speed = this.velocity.length();
 		if(this.speed > this.maxSpeed) this.velocity.setLength(this.speed);
 		
-		this.vertSpeed = Phaser.Math.Clamp(this.vertSpeed + this.vertThrust * dtms, -this.maxVertSpeed, this.maxVertSpeed);
-		this.alt += this.vertSpeed * dtms;
+		this.vertSpeed = Phaser.Math.Clamp(this.vertSpeed + this.vertThrust * dtfac, -this.maxVertSpeed, this.maxVertSpeed);
+		this.alt += this.vertSpeed * dtfac;
 
 
 		this.position.add(this.velocity);
 
-		let damp = this.motionDamping * dtms;
+		let damp = this.motionDamping * dtfac;
 		this.angularSpeed *= (1 - 2 * damp);
 		this.vertSpeed *= (1 - 10 * damp);
 		if(Math.abs(this.vertSpeed) < .01) this.vertSpeed = 0;

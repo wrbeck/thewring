@@ -43,7 +43,7 @@ class Chain {
 	}
 
 
-	adjustVecs(segIndex, dtms = 1){
+	adjustVecs(segIndex, dtfac = 1){
 		//ripple constraints out from this seg
 		let currentVec = this.vecs[segIndex];
 		for(let i = segIndex + 1; i<this.vecs.length; i++){
@@ -52,13 +52,13 @@ class Chain {
 		}		
 		currentVec = this.vecs[segIndex];
 		for(let i= segIndex -1; i> -1; i--){
-			this.constrain(currentVec, this.vecs[i], this.interVecDist, dtms);
+			this.constrain(currentVec, this.vecs[i], this.interVecDist, dtfac);
 			currentVec = this.vecs[i];
 		}
 	}
 
 
-	constrain(fixed, moving, dist, dtms = 1){
+	constrain(fixed, moving, dist, dtfac = 1){
 		this.workingV.copy(moving);
 		this.workingV.subtract(fixed);
 
@@ -67,7 +67,7 @@ class Chain {
 		if(this.hardLimitLen && len > dist) len = dist;
 		else {
 			return;
-			len += (dist - len) * this.elasticity * dtms;
+			len += (dist - len) * this.elasticity * dtfac;
 		}
 		this.workingV.setLength(len);
 		moving.copy(fixed);

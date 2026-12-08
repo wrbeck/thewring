@@ -118,21 +118,21 @@ class Object360 {
 		this.prevScreenY = screenY;
 	}
 
-	updateOthers(t, dtms, cycle){
+	updateOthers(t, dtfac, cycle){
 		for(let i=0;i<this.updateFunctions.length; i++){
-			this[this.updateFunctions[i]](t, dtms, cycle);
+			this[this.updateFunctions[i]](t, dtfac, cycle);
 		}
 
 		for(let i=0;i<this.updateObjects.length; i++){
-			this.updateObjects[i].update(t, dtms, cycle);
+			this.updateObjects[i].update(t, dtfac, cycle);
 		}
 	}
 
 	
-	update(t, dtms, cycle){
+	update(t, dtfac, cycle){
 		if(this.offScreen) return false;
 
-		this.updateOthers(t, dtms, cycle);
+		this.updateOthers(t, dtfac, cycle);
 	}
 }
 

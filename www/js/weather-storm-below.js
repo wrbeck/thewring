@@ -92,11 +92,11 @@ class Weather {
 	}
 
 
-	update(t, dtms, cycle){
-		this.stormBelow.update(t, dtms);
-		this.modPhase += dtms * this.modRate;
-		this.wavePhaseX += dtms * this.waveRateX;
-		this.wavePhaseY += dtms * this.waveRateY;
+	update(t, dtfac, cycle){
+		this.stormBelow.update(t, dtfac);
+		this.modPhase += dtfac * this.modRate;
+		this.wavePhaseX += dtfac * this.waveRateX;
+		this.wavePhaseY += dtfac * this.waveRateY;
 	}
 
 }

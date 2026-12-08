@@ -82,7 +82,7 @@ class Char extends Object360 {
 		this.head.setDepth(this.body.depth + 1);
 	}
 
-	update(t, dtms, cycle){
+	update(t, dtfac, cycle){
 		if(this.scene.mode == SCENE_MODE_ON_FOOT){
 
 			
@@ -111,7 +111,7 @@ class Char extends Object360 {
 		}
 
 
-		super.update(t, dtms, cycle);
+		super.update(t, dtfac, cycle);
 	}
 	
 }

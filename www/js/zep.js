@@ -44,23 +44,23 @@ var ZEP = {
 
 
 	start(){
-		// let idealW = 1400;
-		// let idealH = 700;
+		let idealW = 600;
+		let idealH = 400;
 
 		// let w = Math.floor(window.innerWidth / idealW);
 		// let h = Math.floor(window.innerHeight / idealH);
 		// let z =  Math.min(w, h);
 		let z = 1;
-		if(window.innerWidth > 1440) z= 2;
+		// if(window.innerWidth > 1440) z= 2;
 		ZEP.zoom  = z;
 		ZEP.zoomInv = 1/z;
-		z = 1; //so instead, we'll set the main phaser cam to zoom in to ZEP.zoom, but keep the rendering 1:1
-				//this prevents janky pixel jumping!!
+		// z = 1; //so instead, we'll set the main phaser cam to zoom in to ZEP.zoom, but keep the rendering 1:1
+		// 		//this prevents janky pixel jumping!!
 
 
 
-		let idealW = Math.floor(window.innerWidth / z);
-		let idealH = Math.floor(window.innerHeight / z);
+		// let idealW = Math.floor(window.innerWidth / z);
+		// let idealH = Math.floor(window.innerHeight / z);
 
 		var config = {
 			type: Phaser.AUTO,
@@ -69,10 +69,10 @@ var ZEP = {
 			// antialias: false,
 			// antialiasGL: false,
 			zoom: 1,
-			//mode: Phaser.Scale.FIT,
+			scale: {mode: Phaser.Scale.FIT},
 			width: idealW,
 			height: idealH,
-			backgroundColor: 0x9bdafe,
+//			backgroundColor: 0x9bdafe,
 			physics: {
 			},
 			pipeline: { 'FXWaterline': FXWaterline }

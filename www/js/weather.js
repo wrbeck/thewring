@@ -84,11 +84,11 @@ class Weather {
 	}
 
 
-	update(t, dtms, cycle){
-		this.ocean.update(t, dtms);
-		this.modPhase += dtms * this.modRate;
-		this.wavePhaseX += dtms * this.waveRateX;
-		this.wavePhaseY += dtms * this.waveRateY;
+	update(t, dtfac, cycle){
+		this.ocean.update(t, dtfac);
+		this.modPhase += dtfac * this.modRate;
+		this.wavePhaseX += dtfac * this.waveRateX;
+		this.wavePhaseY += dtfac * this.waveRateY;
 	}
 
 }

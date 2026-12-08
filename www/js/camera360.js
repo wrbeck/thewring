@@ -115,9 +115,13 @@ this.text.setDepth(9999999);
 
 	follow(obj, dist = 10, followCallback){
 		this.following = obj;
+		this.setFollowDist(dist);
+		this.followCallback = followCallback; 
+	}
+
+	setFollowDist(dist){
 		this.followDistance = dist;
 		this.followDistSq = dist * dist;
-		this.followCallback = followCallback; 
 	}
 
 
@@ -217,10 +221,10 @@ this.countCalc++;
 
 
 
-	update(t, dtms, callObjUpdate = true){
+	update(t, dtfac, callObjUpdate = true){
 		this.cycle++;
 
-		if(this.freeCam) this.freeCamObj.update(t, dtms);
+		if(this.freeCam) this.freeCamObj.update(t, dtfac);
 
 //optimize: do this only when change?
 		this.heading = Phaser.Math.Angle.Wrap(this.heading);
@@ -233,17 +237,17 @@ this.countCalc++;
 			this.position.setTo(-this.followDistance, 0);
 			this.position.rotate(this.following.heading);
 			this.position.add(this.following.position);
-			if(this.followCallback) this.followCallback(this, t, dtms);
+			if(this.followCallback) this.followCallback(this, t, dtfac);
 			else {
 				this.heading = this.following.heading;// + this.lookAhead;
-				this.alt += (this.following.alt - this.alt) * .001 * dtms;
+				this.alt += (this.following.alt - this.alt) * .001 * dtfac;
 			}
 		} else {
 			this.position.setTo(-this.followDistance, 0);
 			this.position.rotate(this.freeCamObj.heading);
 			this.position.add(this.freeCamObj.position);
 			this.heading = this.freeCamObj.heading;
-			this.alt += (this.freeCamObj.alt - this.alt) * .1 * dtms;
+			this.alt += (this.freeCamObj.alt - this.alt) * .1 * dtfac;
 		}
 
 		this.countCalc = 0;
@@ -253,7 +257,7 @@ this.countCalc++;
 
 
 		//findout the cam y position for the waterline, which is scale 1
-		let altScreenY = this.getScreenY(this.following?.seaLevel, 1) + this.following.waveAltYOffset;
+//		let altScreenY = this.getScreenY(this.following?.seaLevel, 1) + this.following.waveAltYOffset;
 
 		//iterate through our object sets
 		for(let s=0;s<this.sets.length; s++){
@@ -278,13 +282,13 @@ this.countCalc++;
 					continue;
 				}
 
-				//skip if below water
-				if(objects[i] !== this.following && this.following?.submergedDepth){
-					if(objects[i].alt > this.following.seaLevel && objects[i].body.y > altScreenY + this.following.waveAltYOffset){
-						objects[i].setOffScreen(bearing);
-						continue;
-					}
-				}
+				// //skip if below water
+				// if(objects[i] !== this.following && this.following?.submergedDepth){
+				// 	if(objects[i].alt > this.following.seaLevel && objects[i].body.y > altScreenY + this.following.waveAltYOffset){
+				// 		objects[i].setOffScreen(bearing);
+				// 		continue;
+				// 	}
+				// }
 
 
 
@@ -337,6 +341,10 @@ this.countCalc++;
 //				let scale = scaleFadeIn * Math.pow((100 / Math.max(bearing.dist, objects[i].minDistanceSq)), .5); 
 				let realDist = Math.sqrt(Math.max(objects[i].minDistanceSq, bearing.dist));
 				let scale = scaleFadeIn * (10/realDist);
+				if(scale > 1){
+					objects[i].setOffScreen();
+					continue;					
+				}
 //				let scale = scaleFadeIn * Math.pow((100 / Math.max(bearing.dist, objects[i].minDistanceSq)), .5); 
 
 				let relAngle = bearing.angle * this.cfg.fovInv;
@@ -346,7 +354,7 @@ this.countCalc++;
 //				let curv = this.getHorizon(x, bearing.dist, objects[i].alt);
 //				y += curv.y;
 				//if(callObjUpdate) 
-				objects[i].updateVisuals(x, y, scale, depth, 0, distFac, bearing.dist, dtms);
+				objects[i].updateVisuals(x, y, scale, depth, 0, distFac, bearing.dist, dtfac);
 				if(objects[i].canCollide) this.checkCollisions(objects[i], bearing.dist);
 
 	this.countVis++;
@@ -376,29 +384,26 @@ this.countCalc++;
 			//still in timeout period
 			if(c.collisionTimouts[obj.collisionGroup] > this.scene.t) continue;
 
- 			if(1 || c.isPlayer){
-				if(Math.abs(obj.camScale - c.camScale) < c.camScaleThreshold){
+			if(Math.abs(obj.camScale - c.camScale) < c.camScaleThreshold){
 
-					if(c.isPlayer && obj.isIsland){
-						this.scene.islandNearPlayer(obj);
-					}
-
-					//check AABB overlap
-					let leftEdge = obj.body.x - obj.body.scaleX * obj.body.frame.halfWidth;
-					if(c.body.x + c.body.frame.halfWidth < leftEdge) continue;
-					let rightEdge =  obj.body.x + obj.body.scaleX * obj.body.frame.halfWidth;
-					if(c.body.x - c.body.frame.halfWidth > rightEdge) continue;
-					let topEdge = obj.body.y - obj.body.frame.halfHeight * obj.body.scaleY;
-					if(c.body.y + c.body.frame.halfHeight < topEdge) continue;
-					let bottomEdge = obj.body.y + obj.body.frame.halfHeight * obj.body.scaleY;
-					if(c.body.y - c.body.frame.halfHeight > bottomEdge) continue;
-
-					if(obj.hasPoly){
-						this.checkPolyCollision(c, obj);
-					}
-//TODO: IMPLIMENT non poly  collision
-
+				if(c.isPlayer && obj.isIsland){
+					this.scene.islandNearPlayer(obj);
 				}
+
+				//check AABB overlap
+				let leftEdge = obj.body.x - obj.body.scaleX * obj.body.frame.halfWidth;
+				if(c.body.x + c.body.frame.halfWidth < leftEdge) continue;
+				let rightEdge =  obj.body.x + obj.body.scaleX * obj.body.frame.halfWidth;
+				if(c.body.x - c.body.frame.halfWidth > rightEdge) continue;
+				let topEdge = obj.body.y - obj.body.frame.halfHeight * obj.body.scaleY;
+				if(c.body.y + c.body.frame.halfHeight < topEdge) continue;
+				let bottomEdge = obj.body.y + obj.body.frame.halfHeight * obj.body.scaleY;
+				if(c.body.y - c.body.frame.halfHeight > bottomEdge) continue;
+
+				if(obj.hasPoly){
+					this.checkPolyCollision(c, obj);
+				}
+//TODO: IMPLIMENT non poly  collision
 					
  				continue;
  			}
@@ -441,7 +446,8 @@ this.countCalc++;
 			y *= scaleInv;// * ZEP.zoomInv;
 
 			if(poly.contains(x, y)){
-				console.log("POLY COLLISION");
+
+				console.log("POLY COLLISION camscale: " + obj.camScale);
 				console.log(obj.collisionGroup);
 				c.collisionTimouts[obj.collisionGroup] = this.scene.t + ZEP.collisionGraceTims[obj.collisionGroup];
 				c.collidedWith(obj, ctox, ctoy);

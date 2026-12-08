@@ -74,7 +74,7 @@ class PhysObject360 extends Object360 {
 
 
 
-	calcDrag(dtms){
+	calcDrag(dtfac){
 		let dragFac = this.scene.environment.airDragFac;
 		if(this.submergedDepth) dragFac = this.scene.environment.seaDragFac;
 
@@ -83,12 +83,12 @@ class PhysObject360 extends Object360 {
 		let drag = dragFac * mag * dir * this.scene.environment.vertToHorzDragFac;
 
 		this.dragV.copy(this.velocity);
-		this.dragV.setLength(-drag * dtms);
+		this.dragV.setLength(-drag * dtfac);
 		this.velocity.add(this.dragV);
 	}
 
 
-	calcVerticality(t, dtms){
+	calcVerticality(t, dtfac){
 		let accel = this.cyclicAccel;
 
 		let gravity = this.scene.environment.gravity;
@@ -102,7 +102,7 @@ class PhysObject360 extends Object360 {
 		}
 
 		// acceleration from the environment
-		accel += gravity * dtms;
+		accel += gravity * dtfac;
 
 		//figure out speed relative to max possible as factor 0-1
 		let dir = Math.sign(this.vertSpeed);
@@ -111,25 +111,25 @@ class PhysObject360 extends Object360 {
 		// let speedRatio = this.vertSpeed * dragSpeedInv;
 		// dragFac *= Math.pow(speedRatio, 1);
 		let drag = dragFac * mag * dir;
-		this.vertSpeed -= drag * dtms;
+		this.vertSpeed -= drag * dtfac;
 
-		this.vertSpeed += accel * dtms;
+		this.vertSpeed += accel * dtfac;
 
 		this.vertSpeed = Phaser.Math.Clamp(this.vertSpeed, -dragSpeedMax, dragSpeedMax);		
 
-		this.alt += this.vertSpeed * dtms;
+		this.alt += this.vertSpeed * dtfac;
 	}
 
 
 
-	update(t, dtms, cycle){
-		super.update(t, dtms, cycle);
+	update(t, dtfac, cycle){
+		super.update(t, dtfac, cycle);
 		if(!this.active) return;
 		if(this.bound) return;
 		this.cyclicAccel = 0;
-		this.position.x += this.velocity.x * dtms;
-		this.position.y += this.velocity.y * dtms;
-		this.calcVerticality(t, dtms);
+		this.position.x += this.velocity.x * dtfac;
+		this.position.y += this.velocity.y * dtfac;
+		this.calcVerticality(t, dtfac);
 	}
 
 	getVecBodyToThis(body){

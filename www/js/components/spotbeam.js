@@ -7,7 +7,7 @@ class Spotbeam extends Component {
 
 
 
-	update(t, dtms){
+	update(t, dtfac){
 	}
 
 	updateVisuals(mode, flip, scale, rot){

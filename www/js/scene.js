@@ -56,13 +56,14 @@ class Scene extends Phaser.Scene {
 	
 
 	preload (){
+		this.load.atlas("uisprites", "assets/uisprites.png", "assets/uisprites.json");
 		this.load.atlas("sprites", "assets/sprites.png", "assets/sprites.json");
-		this.load.aseprite("charrun", "assets/char-run2.png", "assets/char-run2.json");
 		this.load.json("biome1polys", "assets/sprites-poly.json");    
 
 	}
 
 	create (){
+		this.cameras.main.setBackgroundColor("rgba(31, 29, 39, 9)");
 		this.cameras.main.setZoom(ZEP.zoom);
 		this.uiCam = this.cameras.add();
 		this.uiCam.setZoom(ZEP.zoom);
@@ -73,12 +74,13 @@ class Scene extends Phaser.Scene {
 		this.mainCloudAlt = 0;
 		this.floorAlt = 0;
 		this.seaLevel = 0;
-		let horizonDist = 400;
-		let fadeInDist = 300;
+		let horizonDist = 2000;
+		let fadeInDist = 2000;
 		let decalDist = 100;
 		let lightenDist = 100;
-		let distCamToShip = 10;
-		let camOffset = 70;//150;
+		this.distCamToShip = 0;
+		this.distCamToShipSq = 0;
+		this.camOffset = 0;//150;
 
 
 		this.input.setDefaultCursor('url(assets/blank_cursor.png), pointer');
@@ -87,7 +89,7 @@ class Scene extends Phaser.Scene {
 		this.cursor.dx = 0;
 		this.cursor.dy = 0;
 
-		this.Cam = new Camera360(this, this.cameras.main, {fov: 3.14, fadeInDist: fadeInDist, horizon: horizonDist, lightenDist: lightenDist});
+		this.Cam = new Camera360(this, this.cameras.main, {fov: 2.5, fadeInDist: fadeInDist, horizon: horizonDist, lightenDist: lightenDist});
 		this.Cam.alt = 0;
 
 		this.ui = new UI(this, this.Cam);
@@ -97,7 +99,6 @@ class Scene extends Phaser.Scene {
 		this.world.setDecalDist(decalDist);
 
 		let startingPos = this.world.getStartingPos(30);
-console.log(startingPos);
 		let centerPos = this.world.getCenter();
 
 		this.world.buildIslandPool();
@@ -119,8 +120,7 @@ console.log(startingPos);
 		this.playerShip.loadConfig(ZEP.saves.data.ships[0]);
 		this.playerShip.resetConfig();
 		this.playerShip.buildComponents();
-//		this.playerShip.bobs = true;
-//		this.playerShip.onSea = true;
+		this.playerShip.alwaysActive = true;
 		Traits.hasAnchor(this.playerShip, this);
 
 
@@ -129,32 +129,34 @@ console.log(startingPos);
 		this.playerShip.setMinDistance(0);
 		this.Cam.addCollidable(this.playerShip);
 
-
-		this.playerChar = new Char(this, 0, 0, 0);
-		this.playerChar.setShipPart(this.playerShip, this.playerShip.hull);
-		this.Cam.add(this.playerChar);
+//this.playerShip.hull.body.alpha = 0;
+		// this.playerChar = new Char(this, 0, 0, 0);
+		// this.playerChar.setShipPart(this.playerShip, this.playerShip.hull);
+		// this.Cam.add(this.playerChar);
 
 
 
 		this.Cam.add(this.playerShip);
-		this.Cam.follow(this.playerShip, distCamToShip, (cam, t, dtms)=>{
+		this.Cam.follow(this.playerShip, this.distCamToShip, (cam, t, dtfac)=>{
 			let lookAheadSign = Math.sign(this.playerShip.angularSpeed);
 			let lookAhead = 15 * Math.pow(2 * Math.abs(this.playerShip.angularSpeed), 1.25);
 			this.Cam.heading = this.playerShip.heading + lookAheadSign * lookAhead;
 			let smooth = .1;
 			if(this.playerShip.alt < 50) smooth = .02;
 			else if(this.playerShip.alt > 100) smooth = .4;
-			this.Cam.alt += (this.playerShip.alt + camOffset - this.Cam.alt) * smooth * dtms;
+			this.Cam.alt += (this.playerShip.alt + this.camOffset - this.Cam.alt) * smooth * dtfac;
 		});
 
 
-		let one = new Object360(this, startingPos.x + 10, startingPos.y, this.floorAlt, "line", 1);
-		let two = new Object360(this, startingPos.x + 10, startingPos.y + 1, this.floorAlt, "line", 1);
+		// let one = new Object360(this, startingPos.x + 10, startingPos.y, this.floorAlt, "line", 1);
+		// let two = new Object360(this, startingPos.x + 10, startingPos.y + 1, this.floorAlt, "line", 1);
 
-		this.Cam.add(one);
-		this.Cam.add(two);
+		// this.Cam.add(one);
+		// this.Cam.add(two);
 
 		this.world.loadAll();
+		this.Cam.addSet("islands", this.world.inusePool);
+
 
 //		this.weather.init(distCamToShip);
 
@@ -206,29 +208,31 @@ console.log(startingPos);
 
 
 	update(t, dt){
-		this.cursor.dx += (ZEP.zoomInv * this.pointerV.x - this.cursor.dx) * .5;
-		this.cursor.dy += (ZEP.zoomInv * this.pointerV.y - this.cursor.dy) * .5;
-		this.cursor.setPosition(ZEP.zoomInv * game.config.halfWidth + this.cursor.dx, ZEP.zoomInv * game.config.halfHeight + this.cursor.dy);
 		if(this.paused) return;
-		let dtms = dt * .059999;//.016667;//.0599999;
-		this.dtms = dtms;
+		let dtfac = dt * .059999;//.016667;//.0599999;
+		this.dtfac = dtfac;
 		this.t += dt;
 		this.dt = dt;
 		this.cycle++;
 
-		this.world.update(this.t, dtms, this.cycle);
-//		this.weather.update(this.t, dtms, this.cycle);
-		this.ui.update(t, dtms, this.cycle);
+		this.updateControls(t, dtfac);
+		this.cursor.dx += (ZEP.zoomInv * this.pointerV.x - this.cursor.dx) * .5;
+		this.cursor.dy += (ZEP.zoomInv * this.pointerV.y - this.cursor.dy) * .5;
+		this.cursor.setPosition(this.cursor.dx, this.cursor.dy);
 
+		this.world.update(this.t, dtfac, this.cycle);
+//		this.weather.update(this.t, dtfac, this.cycle);
+		this.ui.update(t, dtfac, this.cycle);
+		
 		//update added-in functions
-		for(let i=0;i<this.updateFunctions.length; i++){
-			this[this.updateFunctions[i]](this.t, dtms, this.cycle);
-		}
+		// for(let i=0;i<this.updateFunctions.length; i++){
+		// 	this[this.updateFunctions[i]](this.t, dtfac, this.cycle);
+		// }
 
 //		this.playerShip.setWind(this.weather.windV);
-		this.playerShip.update(this.t, dtms);
-		this.playerChar.update(this.t, dtms);
-		this.Cam.update(this.t, dtms);
+		this.playerShip.update(this.t, dtfac);
+//		this.playerChar.update(this.t, dtfac);
+		this.Cam.update(this.t, dtfac);
 
 		let folY = this.Cam.following.body.y; //seaLevel;
 		let followAltDist = Math.abs(this.Cam.following.seaLevel - this.Cam.following.alt);
@@ -241,11 +245,11 @@ console.log(startingPos);
 		for(let s=0;s<this.Cam.sets.length; s++){
 			let objects = this.Cam.objectSets[this.Cam.sets[s]];
 			for(let i=0;i<objects.length;i++){
-				if(objects[i].updates) objects[i].update(this.t, dtms, this.cycle);
+				if(objects[i].updates) objects[i].update(this.t, dtfac, this.cycle);
 			}
 		}
 
-//		this.clouds.update(this.t, dtms, this.cycle);
+//		this.clouds.update(this.t, dtfac, this.cycle);
 	}
 
 

@@ -112,7 +112,7 @@ frame = this.vis.left.frame;
 	}
 
 
-	update(t, dtms){
+	update(t, dtfac){
 		//invert wind vec because we want dir TOWARD the wind
 		this.angleToWind = Phaser.Math.Angle.Wrap((Math.atan2(-this.parent.windV.y, -this.parent.windV.x)) - this.parent.heading);
 		this.angleToWindMag = Math.abs(this.angleToWind);

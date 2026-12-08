@@ -37,7 +37,8 @@ class Ship extends ShipObject {
 			}
 			else visComp = new Component(this.scene, this);
 			this.updateObjects.push(visComp);
-			let vis = Usables[comp.name].vis;
+			let usable = Usables[comp.name];
+			let vis = usable.vis;
 			if(vis !== undefined) this.updateVisualObjects.push(visComp);
 			else console.log("No visuals for " + comp.class);
 			visComp.init(comp);
@@ -52,9 +53,9 @@ class Ship extends ShipObject {
 				this.hull = visComp;
 				this.hull.body.setFrame(this.hull.vis.center.frame);
 				this.body = this.hull.body;
-				this.parts.push(this.body);
+//				this.parts.push(this.body);
 		
-			} else if(comp.isStern){
+			} else if(0 && comp.isStern){
 				this.stern = visComp;
 				this.stern.body.setFrame(this.stern.vis.center.frame);
 				this.parts.push(this.stern.body);
@@ -72,7 +73,7 @@ class Ship extends ShipObject {
 
 			else if(comp.class == "AirEngine") this.hasAirEngine = true;
 
-			else if(comp.isHullPart) {
+			if(usable.isHullPart) {
 				visComp.body.setFrame(visComp.vis.center.frame);
 				this.parts.push(visComp);
 			}
@@ -87,12 +88,28 @@ class Ship extends ShipObject {
 		this.alpha = alpha;
 	}
 
+	setOffScreen(){
+		if(this.scene.viewMode == VIEWMODE_EXTERNAL) return;
+		super.setOffScreen();
+	}
+
+	setOnScreen(){
+		if(this.scene.viewMode == VIEWMODE_COCKPIT) return;
+		super.setOnScreen();
+	}
+
 	setVisible(vis = true){
+console.log("VIS: " + vis);
 		for(let i=0;i<this.parts.length;i++){
+			console.log(this.parts[i]);
 			if(this.parts[i].body) this.parts[i].body.setVisible(vis);
 		}
 	}
 
+	// setOffScreen(){
+	// 	if(this.alwaysActive) return;
+	// 	super.setOffScreen();
+	// }
 
 
 	windWaveRocking(speedFac){
@@ -114,11 +131,13 @@ class Ship extends ShipObject {
 	turnLean(speedFac, dir){
 		let maxLean = dir * 100 * this.angularSpeed * speedFac;
 		if(this.alt <= this.seaLevel) maxLean *= -.25;
-		this.leanDepth += (maxLean - this.leanDepth) * .05 * this.scene.dtms;
+		this.leanDepth += (maxLean - this.leanDepth) * .05 * this.scene.dtfac;
 	}
 
 
+
 	updateVisuals(screenX, screenY, scale, depth, rot = 0, distFac = 1){
+		if(this.isPlayer && this.scene.viewMode == VIEWMODE_COCKPIT) return;
 		this.depth = 0;
 		this.body.setDepth(depth);
 //		let headingD = this.rudderAmt; 
@@ -155,7 +174,7 @@ class Ship extends ShipObject {
 
 
 		let maxWobble = this.windWaveRocking(speedFac);
-		this.wobbleDepth += (maxWobble - this.wobbleDepth) * .05 * this.scene.dtms;
+		this.wobbleDepth += (maxWobble - this.wobbleDepth) * .05 * this.scene.dtfac;
 		rot += this.wobbleDepth;
 
 		this.turnLean(speedFac, dir);

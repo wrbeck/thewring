@@ -98,7 +98,7 @@ class Clouds {
 	}
 
 
-	update(t, dtms, cycle){
+	update(t, dtfac, cycle){
 		//only check if active every 4 frames
 		if(!this.active && cycle % 4 == 1){
 			//check radius to cam pos
@@ -125,7 +125,7 @@ class Clouds {
 			if(this.clouds[i].offScreen) {
 				continue;
 			}
-			this.clouds[i].update(t, dtms);
+			this.clouds[i].update(t, dtfac);
 		}
 
 		if(count == 0) this.active = false;
@@ -169,12 +169,12 @@ class Cloud extends Object360 {
 		super.setPosition(this.originalPos.x, this.originalPos.y, alt);
 	}
 
-	updateVisuals(screenX, screenY, scale, depth, rot = 0, distFac = 1, bearingDist = 0, dtms = 1){
+	updateVisuals(screenX, screenY, scale, depth, rot = 0, distFac = 1, bearingDist = 0, dtfac = 1){
 
 		super.updateVisuals(screenX, screenY, scale, depth, rot, distFac);
 
-		let fadeFac = this.fadeRate * dtms;
-		let windFac = this.windFac * dtms;
+		let fadeFac = this.fadeRate * dtfac;
+		let windFac = this.windFac * dtfac;
 		//move position, fade in out
 
 		let t = Helpers.bellCurve(this.stage);
@@ -187,7 +187,7 @@ class Cloud extends Object360 {
 		}
 		this.setAlpha(this.fadeAlpha);
 
-		this.stage += this.lifeRate * dtms;
+		this.stage += this.lifeRate * dtfac;
 		if(this.stage > 1){
 			this.stage = 0;			
 			this.position.copy(this.originalPos);

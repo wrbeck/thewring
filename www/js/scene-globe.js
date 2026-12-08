@@ -75,15 +75,15 @@ class GlobeScene extends Phaser.Scene {
 
 
 	update(t, dt){
-		let dtms = dt * .059999;
+		let dtfac = dt * .059999;
 
 		if(this.turn !== 0){
-			this.turnSpeed = Phaser.Math.Clamp(this.turnSpeed + dtms * .005 * this.turn, -.02, .02);		
+			this.turnSpeed = Phaser.Math.Clamp(this.turnSpeed + dtfac * .005 * this.turn, -.02, .02);		
 		} else {
-			this.turnSpeed *= (1 - .05 * dtms);
+			this.turnSpeed *= (1 - .05 * dtfac);
 		}
 
-		this.angleOffset += this.turnSpeed * dtms;
+		this.angleOffset += this.turnSpeed * dtfac;
 
 		if(Math.abs(this.turnSpeed) > .00001){
 			this.globe.renderAll(this.angleOffset);

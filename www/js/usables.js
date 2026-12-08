@@ -67,7 +67,7 @@ let Usables = {
 		invType: USABLES_COMPONENT, desc: "Can't turn on a dime, but it does turn.",
 		icon: "",
 		repairStates: [
-			{ desc: "Glowing", props: {keelGrip: .5}}, //fully functioning
+			{ desc: "Glowing", props: {keelGrip: 0}}, //fully functioning
 		],
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
 
@@ -79,9 +79,21 @@ let Usables = {
 		invType: USABLES_COMPONENT, desc: "turns big ships.",
 		icon: "",
 		repairStates: [
-			{ desc: "Glowing", props: { angularAccel: .04, rudderResponsiveness: .001}}, //fully functioning
+			{ desc: "Glowing", props: { angularAccel: .4, rudderResponsiveness: .1}}, //fully functioning
 		],
 		repairsWith: { iron: 1, saffire: 1, copper: 1 },
+
+		vis: {
+			shift: 3.5,
+			depth: 21,
+			origin: {x: 0, y: 0},
+			left: {frame: "ships (rudderLarge)", offsets: {x: 0, y: 7}}, 
+			center: {frame: "ships (rudderLarge)", offsets: {x: 0, y: 7}},
+			front: {frame: "ships (rudderLarge)", offsets: {x: 0, y: 7}},
+			centerFront: {frame: "ships (rudderLarge)", offsets: {x: 0, y: 7}},
+			side: {frame: "ships (rudderLarge)", offsets: {x: 0, y: 7}}
+
+		}
 	},
 
 

@@ -88,7 +88,7 @@ class ShipBuilder extends Phaser.Scene {
 		this.cursor.x += (this.pointerV.x - this.cursor.x) * .5;
 		this.cursor.y += (this.pointerV.y - this.cursor.y) * .5;
 		if(this.paused) return;
-		let dtms = dt * .016667;//.0599999;
+		let dtfac = dt * .016667;//.0599999;
 		this.t += dt;
 		this.cycle++;
 
@@ -97,11 +97,11 @@ class ShipBuilder extends Phaser.Scene {
 
 		//update added-in functions
 		for(let i=0;i<this.updateFunctions.length; i++){
-			this[this.updateFunctions[i]](t, dtms, this.cycle);
+			this[this.updateFunctions[i]](t, dtfac, this.cycle);
 		}
 
-		this.playerShip.update(this.t, dtms);
-		this.Cam.update(this.t, dtms);
+		this.playerShip.update(this.t, dtfac);
+		this.Cam.update(this.t, dtfac);
 
 
 //DEBUG / OPTIMIZE
@@ -109,10 +109,10 @@ class ShipBuilder extends Phaser.Scene {
 		for(let s=0;s<this.Cam.sets.length; s++){
 			let objects = this.Cam.objectSets[this.Cam.sets[s]];
 			for(let i=0;i<objects.length;i++){
-				if(objects[i].updates) objects[i].update(this.t, dtms, this.cycle);
+				if(objects[i].updates) objects[i].update(this.t, dtfac, this.cycle);
 			}
 		}
-		this.clouds.update(this.t, dtms, this.cycle);
+		this.clouds.update(this.t, dtfac, this.cycle);
 	}
 	
 }

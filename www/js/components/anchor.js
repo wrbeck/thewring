@@ -161,7 +161,7 @@ class Anchor {
 		this.rope.setDepth(this.parent.body.depth -1);
 	}
 
-	update(t, dtms){
+	update(t, dtfac){
 
 		if(!this.active) return;
 
@@ -172,7 +172,7 @@ class Anchor {
 
 			for(let i=0;i<this.points.length;i++){
 				this.workingV.copy(this.points[i]);
-				this.workingV.lerp(this.idealPoints[i], .01 * dtms);	
+				this.workingV.lerp(this.idealPoints[i], .01 * dtfac);	
 				this.points[i].x = this.workingV.x;
 				this.points[i].y = this.workingV.y + Math.sin(i * this.twangPhaseStep) * this.twangDepth;			
 				this.rope.lineTo(this.points[i].x, this.points[i].y);
@@ -184,9 +184,9 @@ class Anchor {
 
 			if(this.twangSteady > -1){
 				this.twangDepth = Math.sin(this.twangSteady) * .05 + .05;
-				this.twangSteady += .01 * dtms;
+				this.twangSteady += .01 * dtfac;
 			} else {
-				this.twangDepth += (0 - this.twangDepth) * .01 * dtms;
+				this.twangDepth += (0 - this.twangDepth) * .01 * dtfac;
 				if(this.twangDepth < .001) this.twangSteady = 0;
 			}
 			
@@ -199,7 +199,7 @@ class Anchor {
 			if(!this.retracting) this.head.bounce(.02);
 			// constrainToBody uses workingV3 to calc opposite force
 			this.head.workingV3.z = 0;
-			this.head.workingV3.scale(dtms * .001);
+			this.head.workingV3.scale(dtfac * .001);
 			this.head.applyForce(this.head.workingV3);
 			
 			this.retract();
@@ -207,7 +207,7 @@ class Anchor {
 
 		if(this.retracting){
 			if(this.extendLen > 0){
-				this.extendLen -= .002 * dtms;
+				this.extendLen -= .002 * dtfac;
 			} else {
 				this.reset();
 			}
@@ -234,8 +234,8 @@ class Anchor {
 			//use dist: more dist, more grav drop
 			let lenSq = this.workingV.lengthSq();
 			//but also more dist, more restore toward ship
-			this.workingV.negate().scale(.01 * dtms);
-			this.points[i].y += this.ptGrav * dtms * lenSq * .0001;
+			this.workingV.negate().scale(.01 * dtfac);
+			this.points[i].y += this.ptGrav * dtfac * lenSq * .0001;
 			this.points[i].x += this.workingV.x;
 			this.points[i].y += this.workingV.y;			
 		}

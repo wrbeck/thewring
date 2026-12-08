@@ -107,13 +107,13 @@ this.text.setDepth(9999999);
 	}
 
 
-	update(t, dtms, cycle){
-		super.update(t, dtms, cycle);
+	update(t, dtfac, cycle){
+		super.update(t, dtfac, cycle);
 
 
 		//speed
 		this.targetSpeed = this.throttle * this.maxSpeed;
-		this.speed = (this.targetSpeed - this.speed) * this.accel * dtms;
+		this.speed = (this.targetSpeed - this.speed) * this.accel * dtfac;
 		//close enough to zero to re-allow throttle input
 		if(this.waitingForZero && Math.abs(this.speed) < .000001) this.waitingForZero = false;
 
@@ -122,22 +122,22 @@ this.text.setDepth(9999999);
 		this.scene.ui.setThrottle(this.throttle);
 
 		//turn
-		this.angularSpeed += this.rudderAmt *  this.settings.maneuverability * dtms;
+		this.angularSpeed += this.rudderAmt *  this.settings.maneuverability * dtfac;
 		this.angularSpeed = Phaser.Math.Clamp(this.angularSpeed, - this.settings.maxAngularSpeed, this.settings.maxAngularSpeed);
-		this.heading += this.angularSpeed * dtms;
+		this.heading += this.angularSpeed * dtfac;
 
-		this.vertSpeed += this.yokeAmt * this.settings.climbManu *  dtms;
+		this.vertSpeed += this.yokeAmt * this.settings.climbManu *  dtfac;
 		this.vertSpeed = Phaser.Math.Clamp(this.vertSpeed, -this.settings.maxVertSpeed, this.settings.maxVertSpeed);
-		this.alt += this.vertSpeed * dtms;
+		this.alt += this.vertSpeed * dtfac;
 		this.alt = Math.min(this.alt, this.maxAlt);
 
 		//friction
-		let damp = 1 - this.friction * dtms;
+		let damp = 1 - this.friction * dtfac;
 		this.speed *= damp;
 
 		//lerp to neutral
-		if(this.rudderAmt == 0) this.angularSpeed += (0 - this.angularSpeed) * this.settings.inertialDampFac * dtms;
-		if(this.yokeAmt == 0) this.vertSpeed += (0 - this.vertSpeed) * this.settings.inertialDampFac * dtms;
+		if(this.rudderAmt == 0) this.angularSpeed += (0 - this.angularSpeed) * this.settings.inertialDampFac * dtfac;
+		if(this.yokeAmt == 0) this.vertSpeed += (0 - this.vertSpeed) * this.settings.inertialDampFac * dtfac;
 
 		//update visuals
 		this.body.rotation += (this.angularSpeed * 40 - this.body.rotation) * .1;

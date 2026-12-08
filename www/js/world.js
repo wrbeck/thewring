@@ -12,23 +12,17 @@ class World {
 
 		this.workingV = new Phaser.Math.Vector2();
 
-		this.sky = scene.add.image(game.config.halfWidth, game.config.halfHeight, "sprites", "sky11");
+		this.sky = scene.add.image(game.config.halfWidth, game.config.halfHeight, "sprites", "bg-purple");
 		this.sky.setDepth(-99888888);
-		this.sky.scaleX = game.config.width / 256;
-		this.sky.scaleY = game.config.height / 256;
+		// this.sky.scaleX = game.config.width / 600;
+		// this.sky.scaleY = game.config.height / 400;
 		ZEP.toAction(this.sky);
-
-		this.horizon = scene.add.image(game.config.halfWidth, game.config.halfHeight, "sprites", "bg- (bluegrey)");//scene.add.tileSprite(0, game.config.halfHeight, game.config.width, 512, "sprites", "bg-grey");
-		this.horizon.setDepth(-99888777);
-		this.horizon.setOrigin(.5, 0);
-		this.horizon.scaleX = game.config.width / 512;
-		this.horizon.scaleY = game.config.height / 512;
-		ZEP.toAction(this.horizon);
 
 
 		// //this is the circle that we check to see if something from world grid needs loading
 		this.nextFreeIslePtr = 0;
 		this.islandPool = [];
+		this.inusePool = [];
 		this.decalDist = 40;
 		this.decalDistSq = this.decalDist * this.decalDist;
 		this.decalPool = [];
@@ -202,7 +196,8 @@ ZEP.storm = this.northStorm;
 				let cell = this.map[y][x];
 				if(cell.val !== 0){ //  && !cell.active){
 					//cell.active = true;
-					this.placeIsland(x + cell.xoff, y + cell.yoff, this.scene.floorAlt + 60, cell.type, cell.i, cell.flip, cell.scl);
+					let isl = this.placeIsland(x + cell.xoff, y + cell.yoff, this.scene.floorAlt + 60, cell.type, cell.i, cell.flip, cell.scl);
+					this.inusePool.push(isl);
 				}
 			}
 		}
@@ -216,7 +211,6 @@ ZEP.storm = this.northStorm;
 			let isle = new Island(this.scene, -999999, -999999, 0, this.decalDistSq);
 			this.islandPool.push(isle);
 		}
-		this.cam.addSet("islands", this.islandPool);
 	}
 
 
@@ -313,13 +307,13 @@ ZEP.storm = this.northStorm;
 
 
 
-	update(t, dtms, cycle){
-		if(game.altScreenY < game.config.halfHeight){
-			this.horizon.y = Math.max(0, game.config.halfHeight - .4 * (game.config.halfHeight - game.altScreenY));
+	update(t, dtfac, cycle){
+		// if(game.altScreenY < game.config.halfHeight){
+		// 	this.horizon.y = Math.max(0, game.config.halfHeight - .4 * (game.config.halfHeight - game.altScreenY));
 
-		} else {
-			this.horizon.y = game.config.halfHeight
-		}
+		// } else {
+		// 	this.horizon.y = game.config.halfHeight
+		// }
 	}
 
 }

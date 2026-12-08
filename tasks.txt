@@ -6,7 +6,21 @@ SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprite
 
 ::::TO DO::::
 
-- newtonian physics
+- restore toggable flight mode (just press M)
+- reverse thrust
+
+
+- try  cockpit mode in branch 
+- cockpit view and cam; island changes alpha when
+
+
+- how deal with altitude?
+
+- scope
+
+- is biome collision radius being used?
+
+- fix flip poly's; remove biome hardwired poly sets
 
 - compass: instead of wind show direction and mag of motion
 		ALSO full on scope
@@ -14,7 +28,7 @@ SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprite
 
 - move new inventory into this game
 
-- fix biome sys to really use 
+- fix biome sys to really use biome.js for noise config options
 
 
 - rethink noise map: new things from airship like reorbit? 

@@ -15,7 +15,7 @@ class Cannon extends Component {
 
 
 
-	update(t, dtms){
+	update(t, dtfac){
 		/*
 			imagine a circle around the cannon (ship bow):
 			if the cursor is dead center, that's a shot dead ahead

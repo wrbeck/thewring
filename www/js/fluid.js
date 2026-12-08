@@ -181,7 +181,7 @@ class Fluids {
 	}
 
 
-	update(t, dtms, cycle){
+	update(t, dtfac, cycle){
 		for(let i=0;i<this.pool.length; i++){
 			if(this.pool[i].isFree) {
 				if(t > this.nextTime){
@@ -193,23 +193,23 @@ class Fluids {
 				//lifespan-based alpha fade in/out
 				if(this.cfg.lifespan > 0){
 					if(t < this.pool[i].lifeTime){
-						this.fadeIn(this.pool[i], dtms);
+						this.fadeIn(this.pool[i], dtfac);
 					} else {
-						this.fadeOut(this.pool[i], dtms);
+						this.fadeOut(this.pool[i], dtfac);
 					}
 				}
 
 				else{
-					this.fadeIn(this.pool[i], dtms);
+					this.fadeIn(this.pool[i], dtfac);
 				}
 			}
 		}
 	}
 
 
-	fadeIn(item, dtms){
+	fadeIn(item, dtfac){
 		if(item.alpha < this.cfg.alphaDest){
-			item.setAlpha(item.alpha + this.cfg.fadeIn * dtms);
+			item.setAlpha(item.alpha + this.cfg.fadeIn * dtfac);
 			if(item.alpha > this.cfg.alphaDest) {
 				item.setAlpha(this.cfg.alphaDest);
 				if(this.cfg.fadedInCallback) this.cfg.fadedInCallback(item);
@@ -217,9 +217,9 @@ class Fluids {
 		}
 	}
 
-	fadeOut(item, dtms){
+	fadeOut(item, dtfac){
 		if(item.alpha > 0){
-			let a = item.alpha - this.cfg.fadeOut * dtms;
+			let a = item.alpha - this.cfg.fadeOut * dtfac;
 			if(item.alpha < .01){
 				a = 0;
 				item.setOffScreen(false);

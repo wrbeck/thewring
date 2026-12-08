@@ -111,7 +111,7 @@ class Hoister {
 	}
 	
 
-	update(t, dtms){
+	update(t, dtfac){
 		this.winchV.copy(this.winchAt);
 		this.winchV.subtract(this.winchStart);
 		let len = this.winchV.lengthSq();
@@ -131,7 +131,7 @@ class Hoister {
 		}
 
 		this.winchPrevAngle = this.winchAngle;
-		let linMotion = .5 * this.winchHandleLen * dA * dtms / (Math.PI * 2);
+		let linMotion = .5 * this.winchHandleLen * dA * dtfac / (Math.PI * 2);
 		this.rope.y += linMotion;
 		this.placeHandle();
 

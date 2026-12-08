@@ -1,56 +1,92 @@
-
+const VIEWMODE_COCKPIT = 1;
+const VIEWMODE_EXTERNAL = 2;
 
 ZEPControls = {
 
 	shipControls(scene){
 		
 		scene.addShipControls = function(){
-
-			this.playerKeys = {
-				forward: {key: "w", "label": "Forward / Thrust"},
-				reverse: {key: "s", "label": "Reverse"}, 
-				sheetIn: {key: "["},
-				sheetOut: {key: "]"},
-				port: {key: "a"}, 
-				starboard: {key: "d"}, 
-				climb: {key: "r"}, 
-				descend: {key: "f"}, 
-				fire: {key: " "},
-				selectAnchor: {key: "1"},
-				airEngine: {key: "o"},
-				seaEngine: {key: "p"},
-				dropHoistSail: {key: "H"},
-				togglePtrSteering:  {key:"M"},
-				camLeft: {key: "ArrowLeft"},
-				camRight: {key: "ArrowRight"},
-				camUp: {key: "ArrowUp"},
-				camDown: {key: "ArrowDown"},
-				camThrust: {key: "Home"},
-				camThrustRev: {key: "End"},
-				camToggle: {key: "c"},
-				testKey: {key: "t"}
-			}
-
 			this.testKeyDown = false;
 
-			this.horizontalSensitivity = .001;
+			this.horizontalSensitivity = .0001;
 			this.deadZone = 10;
 			this.pointerV = new Phaser.Math.Vector2();
 			this.startV = new Phaser.Math.Vector2(game.config.width * .5, game.config.height * .5);
 			this.motionV = new Phaser.Math.Vector2();
 			this.motionV.copy(this.startV);
 
-			let pointerSteering = false;
+			let pointerSteering = true;
 			let startingLerp = .5;
 			let thrust = 0;
+			let braking = false;
 			let firing = false;
 			let rudder = 0;
 			let realRudder = 0;
 			let yoke = 0;
 
+			this.playerKeys = [
+				//87 = W
+				{keyCode: 87, isdown: false, down: ()=>{ thrust = 1;}, up: () => {thrust = 0;}},
+				//83 =s
+				{keyCode: 83, isdown: false, down: ()=>{ braking = true;}, up: () => {braking = false;}},
+				//86 = V
+				{keyCode: 86, isdown: false, down: ()=>{}, up: ()=>{ this.toggleViewMode();}},
+				//18 = M
+				{keyCode: 77, isdown: false, down: ()=>{}, up: ()=>{ this.togglePtrSteering();}},
+			]
 
+			this.viewMode = VIEWMODE_COCKPIT;
+			this.camOffset = 0;
+			this.distCamToShip = 0;
+
+			this.toggleViewMode = function(){
+				if(this.viewMode == VIEWMODE_COCKPIT){
+					this.viewMode = VIEWMODE_EXTERNAL;
+					this.camOffset = 30;
+					this.distCamToShip = 10;
+					this.distCamToShipSq = this.distCamToShip * this.distCamToShip;
+					this.Cam.setFollowDist(this.distCamToShip);
+					this.playerShip.setOnScreen();
+
+				} else {
+					this.viewMode = VIEWMODE_COCKPIT;
+					this.camOffset = 0;
+					this.distCamToShip = -1;
+					this.distCamToShipSq = 1;
+					this.playerShip.setOffScreen();
+					this.Cam.setFollowDist(this.distCamToShip);
+				}
+			}
+
+
+
+			this.togglePtrSteering = function(){
+				if(!pointerSteering){
+					pointerSteering = true;
+				} else {
+					pointerSteering = false;
+				}
+
+				this.setSteeringMethod();
+			}
+
+			this.setSteeringMethod = function(){
+				if(pointerSteering){
+					startingLerp = .001;
+					this.motionV.copy(this.startV);
+					this.cursor.setFrame("cursor (steer)");
+				} else {
+					this.cursor.setFrame("cursor (aim)");
+					this.playerShip.setRudder(0);
+					this.playerShip.setZeroYoke();
+				}
+			}
+
+
+			this.setSteeringMethod();
 			
 			this.input.on("pointerdown", (e)=> {
+console.log(e);
 				let x = e.x;// - game.config.halfWidth;
 				let y = e.y;// - game.config.halfHeight;
 				this.pointerV.setTo(x, y);
@@ -70,184 +106,69 @@ ZEPControls = {
 
 
 			this.input.keyboard.on("keydown", (e) => {
-
-				if(e.key == this.playerKeys.testKey.key){
-					this.testKeyDown = true;
-				}
-
-
-				if(this.playerShip.sailUp){
-					if(e.key == this.playerKeys.sheetOut.key){
-						this.playerShip.sail.decreaseTrim();
-					}
-					else if(e.key == this.playerKeys.sheetIn.key){
-						this.playerShip.sail.increaseTrim();
-					}
-
-				} else {
-					if(e.key == this.playerKeys.forward.key){
-						thrust = 1;
-					} 
-					else if(e.key == this.playerKeys.reverse.key){
-						thrust = -1;
-					}				
-				}
-
-				//climb/descend
-				if(e.key == this.playerKeys.climb.key){
-					yoke = 1;
-				}
-				else if(e.key == this.playerKeys.descend.key){
-					yoke = -1;
-				}
-
-				//steer
-				else if(e.key == this.playerKeys.port.key){
-					keySteering = true;
-					rudder = -1;
-				}
-				else if(e.key == this.playerKeys.starboard.key){
-					keySteering = true;
-					rudder = 1;
-				}
-
-				else if(e.key == this.playerKeys.fire.key){
-					firing = true;
-				}
-
-				else if(e.key == this.playerKeys.camToggle.key){
-					this.Cam.toggleFreeCam();
-				}
-
-				if(this.Cam.freeCam){
-					if(e.key == this.playerKeys.camLeft.key){
-						this.Cam.freeCamObj.turn(-1);
-					}
-					else if(e.key == this.playerKeys.camRight.key){
-						this.Cam.freeCamObj.turn(1);
-					}
-					else if(e.key == this.playerKeys.camUp.key){
-						this.Cam.freeCamObj.setVertThrust(1);
-					}
-					else if(e.key == this.playerKeys.camDown.key){
-						this.Cam.freeCamObj.setVertThrust(-1);
-					}
-					else if(e.key == this.playerKeys.camThrust.key){
-						this.Cam.freeCamObj.setThrust(1);
-					}
-					else if(e.key == this.playerKeys.camThrustRev.key){
-						this.Cam.freeCamObj.setThrust(-1);
+console.log(e.keyCode)
+				for(let i=0; i<this.playerKeys.length; i++){
+					if(e.keyCode == this.playerKeys[i].keyCode && this.playerKeys[i].isdown == false){
+						this.playerKeys[i].isdown = true;
+						this.playerKeys[i].down();
 					}
 				}
+
+
+				// else if(e.key == this.playerKeys.camToggle.key){
+				// 	this.Cam.toggleFreeCam();
+				// }
+
+				// if(this.Cam.freeCam){
+				// 	if(e.key == this.playerKeys.camLeft.key){
+				// 		this.Cam.freeCamObj.turn(-1);
+				// 	}
+				// 	else if(e.key == this.playerKeys.camRight.key){
+				// 		this.Cam.freeCamObj.turn(1);
+				// 	}
+				// 	else if(e.key == this.playerKeys.camUp.key){
+				// 		this.Cam.freeCamObj.setVertThrust(1);
+				// 	}
+				// 	else if(e.key == this.playerKeys.camDown.key){
+				// 		this.Cam.freeCamObj.setVertThrust(-1);
+				// 	}
+				// 	else if(e.key == this.playerKeys.camThrust.key){
+				// 		this.Cam.freeCamObj.setThrust(1);
+				// 	}
+				// 	else if(e.key == this.playerKeys.camThrustRev.key){
+				// 		this.Cam.freeCamObj.setThrust(-1);
+				// 	}
+				// }
 
 			});
 
 			this.input.keyboard.on("keyup", (e)=>{
-				if(e.key == this.playerKeys.testKey.key){
-					this.testKeyDown = false;
-				}
 
-				if(this.playerShip.hasSail){
-					if(e.key == this.playerKeys.dropHoistSail.key){
-						//press when sail not fully down, drops it
-						if(this.playerShip.sail.fullSailLevel == 1){
-							this.playerShip.dropSail();	
-//						} else if(this.mode != SCENE_MODE_SHIP_HOIST) {
-//							this.setMode(SCENE_MODE_SHIP_HOIST);
-//							this.ui.showHoist();
-						} else {
-							this.playerShip.sail.hoistOneNotch();
-//							this.setMode(SCENE_MODE_SHIP_CONTROL);
-//							this.ui.hideHoist();
-						}
-					}
-				} 
-				
-				if(e.key == this.playerKeys.forward.key){
-					thrust = 0;
-				}
-				if(e.key == this.playerKeys.reverse.key){
-					thrust = 0;
-				}
-
-				if(e.key == this.playerKeys.climb.key){
-					yoke = 0;
-				}
-				else if(e.key == this.playerKeys.descend.key){
-					yoke = 0;
-				}
-
-				else if(e.key == this.playerKeys.port.key){
-					rudder = 0;
-				}
-				else if(e.key == this.playerKeys.starboard.key){
-					rudder = 0;
-				}
-
-				else if(e.key == this.playerKeys.fire.key){
-					firing = false;
-				}
-
-				else if(e.key == this.playerKeys.airEngine.key){
-					this.playerShip.toggleAirEngine();
-				}
-
-				else if(e.key == this.playerKeys.seaEngine.key){
-					this.playerShip.toggleSeaEngine();
-				}
-
-				else if(e.key == this.playerKeys.togglePtrSteering.key){
-					if(!pointerSteering){
-						startingLerp = .001;
-						this.motionV.copy(this.startV);
-						pointerSteering = true;
-						this.cursor.setFrame("cursor (steer)");
-					} else {
-						pointerSteering = false;
-						this.cursor.setFrame("cursor (aim)");
-						this.playerShip.setRudder(0);
-						this.playerShip.setZeroYoke();
+				for(let i=0; i<this.playerKeys.length; i++){
+					if(e.keyCode == this.playerKeys[i].keyCode){
+						this.playerKeys[i].isdown = false;
+						this.playerKeys[i].up();
 					}
 				}
 
-				if(this.Cam.freeCam){
-					if(e.key == this.playerKeys.camLeft.key){
-						this.Cam.freeCamObj.turn(0);
-					}
-					else if(e.key == this.playerKeys.camRight.key){
-						this.Cam.freeCamObj.turn(0);
-					}
-					else if(e.key == this.playerKeys.camUp.key){
-						this.Cam.freeCamObj.setVertThrust(0);
-					}
-					else if(e.key == this.playerKeys.camDown.key){
-						this.Cam.freeCamObj.setVertThrust(0);
-					}
-					else if(e.key == this.playerKeys.camThrust.key){
-						this.Cam.freeCamObj.setThrust(0);
-					}
-					else if(e.key == this.playerKeys.camThrustRev.key){
-						this.Cam.freeCamObj.setThrust(0);
-					}
-
-				}
 			});
 
 			
-			this.updateControls = (t, dtms, cycle) => {
-
-				if(this.mode == SCENE_MODE_SHIP_HOIST){
-
-
-					return;
-				}
+			this.updateControls = (t, dtfac, cycle) => {
 
 				if(thrust > 0){
-					this.playerShip.increaseThrottle(.2 * dtms);
+					this.playerShip.increaseThrottle(.2 * dtfac);
 				} else if(thrust < 0){
-					this.playerShip.decreaseThrottle(.2 * dtms);
+					this.playerShip.decreaseThrottle(.2 * dtfac);
 				} else {
 					this.playerShip.setThrottleNeutral();
+				}
+
+				if(braking){
+					this.playerShip.setThrottleNeutral();
+					this.playerShip.brake();
+				} else {
+					this.playerShip.unbrake();
 				}
 
 				if(pointerSteering){
@@ -265,7 +186,7 @@ ZEPControls = {
 						if(distY < 0) this.playerShip.climb(yokeAmt * this.horizontalSensitivity);
 						else this.playerShip.descend(yokeAmt * this.horizontalSensitivity);
 					}
-					this.motionV.lerp(this.pointerV, startingLerp * dtms);
+					this.motionV.lerp(this.pointerV, startingLerp * dtfac);
 
 					//gradually move to a faster responsiveness
 					if(startingLerp < .03){
@@ -282,8 +203,8 @@ ZEPControls = {
 					else if(rate < .25) fac = .003;
 					else if(rate < .5) fac= .01;
 					if(rudder == 0) fac *= 10;
-					realRudder += (rudder - realRudder) * fac * dtms;
-					//else realRudder += (0 - realRudder) * .05 * 2 *dtms;
+					realRudder += (rudder - realRudder) * fac * dtfac;
+					//else realRudder += (0 - realRudder) * .05 * 2 *dtfac;
 					realRudder = Phaser.Math.Clamp(realRudder, -1, 1);
 					this.playerShip.setRudder(realRudder);
 				}
@@ -304,7 +225,7 @@ console.log("FLASE TARGET")
 				}
 			}
 
-			this.updateFunctions.push("updateControls");
+		//	this.updateFunctions.push("updateControls");
 		}
 
 		scene.addShipControls();

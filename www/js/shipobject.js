@@ -37,6 +37,7 @@ class ShipObject extends PhysObject360 {
 		this.vertSpeed = 0;
 		this.povAngle = 0;
 		this.maxSpeed = 0;
+		this.braking = false;
 
 		this.hasAirEngine = false;
 		this.airEngineOn = false;
@@ -103,10 +104,10 @@ class ShipObject extends PhysObject360 {
 
 
 
-	loadConfig(rootConfig){
+	loadConfig(specificConfig){
 
-		this.specificCfg = rootConfig;
-		this.defaultProps = rootConfig.props;
+		this.specificCfg = specificConfig;
+		this.defaultProps = specificConfig.props;
 		Helpers.setDefaults(this.defaultProps, ShipsSettings.default);
 	}
 		
@@ -115,7 +116,6 @@ class ShipObject extends PhysObject360 {
 	resetConfig(){	
 		this.cannon = null;
 		this.anchor = null;
-		this.sail = null;
 
 		//used for AABB initial overlap check
 		this.body.halfWidth = this.body.width * .5;
@@ -150,19 +150,6 @@ class ShipObject extends PhysObject360 {
 	}
 
 
-
-	dropSail(){
-		if(!this.sailUp) return;
-		this.sailUp = false;
-		this.sail.dropSail();
-	} 
-
-	sailHoisted(){
-		this.sailUp = true;
-	}
-
-
-
 	increaseThrottle(factor = 1){
 		//stop at zero
 		if(this.throttle < 0 && (this.throttle + this.props.throttleIncs >= 0)){
@@ -179,6 +166,15 @@ class ShipObject extends PhysObject360 {
 		} else {
 			this.throttle = Phaser.Math.Clamp(this.throttle - this.props.throttleIncs * factor, -1, 1);
 		}
+	}
+
+	brake(){
+		this.braking = true;
+	}
+
+
+	unbrake(){
+		this.braking = false;
 	}
 
 	setThrottleNeutral(){
@@ -221,26 +217,33 @@ console.log(impulse);
 	}
 
 
-	calcThrust(dtms){
+	calcThrust(dtfac){
 		//thrust
 		if(this.throttle > 0){
-			let fwdAccel = this.alt <= this.seaLevel ? this.props.forwardSeaAccel : this.props.forwardAccel;
-			this.forwardThrust.setTo(this.throttle * dtms * fwdAccel, 0);
+			let fwdAccel = this.props.forwardAccel;
+			this.forwardThrust.setTo(this.throttle * dtfac * fwdAccel, 0);
 		} else if(this.throttle < 0){
-			let accel = this.alt <= this.seaLevel ? this.props.reverseSeaAccel : this.props.reverseAccel;
-			this.forwardThrust.setTo(this.throttle * dtms * accel, 0);
+			let accel = this.props.reverseAccel;
+			this.forwardThrust.setTo(this.throttle * dtfac * accel, 0);
 		} else {
 			this.forwardThrust.setTo(0, 0);
 		}
 		this.forwardThrust.rotate(this.heading);	
 		this.velocity.add(this.forwardThrust);
+
+		if(this.braking){
+			this.workingV.copy(this.velocity);
+			this.workingV.scale(this.props.brakeFac * dtfac);
+			this.velocity.subtract(this.workingV);
+		}
 	}
 
-	steer(dtms){
-		if(this.rudderAmt < this.rudderDest) this.rudderAmt = Math.min(this.rudderDest, this.rudderAmt + this.props.rudderResponsiveness * dtms);
-		else if(this.rudderAmt > this.rudderDest) this.rudderAmt = Math.max(this.rudderDest, this.rudderAmt - this.props.rudderResponsiveness * dtms);
+	steer(dtfac){
+		this.rudderAmt += (this.rudderDest - this.rudderAmt) * this.props.rudderResponsiveness * dtfac;
+		// if(this.rudderAmt < this.rudderDest) this.rudderAmt = Math.min(this.rudderDest, this.rudderAmt + this.props.rudderResponsiveness * dtfac);
+		// else if(this.rudderAmt > this.rudderDest) this.rudderAmt = Math.max(this.rudderDest, this.rudderAmt - this.props.rudderResponsiveness * dtfac);
 
-		let angAcc = this.props.angularAccel * this.rudderAmt * dtms;
+		let angAcc = this.props.angularAccel * this.rudderAmt * dtfac;
 		angAcc = Phaser.Math.Clamp(angAcc, - this.props.maxAngularSpeed, this.props.maxAngularSpeed);
 		this.angularSpeed = angAcc;
 		this.heading += angAcc;
@@ -253,22 +256,22 @@ console.log(impulse);
 	}
 
 
-	flightUpdate(t, dtms, cycle){
-		this.steer(dtms);
-		this.calcThrust(dtms);
+	flightUpdate(t, dtfac, cycle){
+		this.steer(dtfac);
+		this.calcThrust(dtfac);
 
 		this.motionHeading = Math.atan2(this.velocity.y, this.velocity.x);
 
-		this.calcDrag(dtms);
+		this.calcDrag(dtfac);
 		
 
 		if(this.yokeAmt != 0){
-			this.cyclicAccel += this.yokeAmt * this.props.vertAccel *  dtms;
+			this.cyclicAccel += this.yokeAmt * this.props.vertAccel *  dtfac;
 		}
 	}
 
 
-	anchorageUpdate(t, dtms, cycle){
+	anchorageUpdate(t, dtfac, cycle){
 		
 		this.setRudder(0);
 		this.setThrottleNeutral(0);
@@ -280,36 +283,36 @@ console.log(impulse);
 			this.workingV.setTo(this.workingV3.x, this.workingV3.y);
 
 			this.workingV.rotate(-this.heading);
-			this.workingV.x *= .002 * dtms;
+			this.workingV.x *= .002 * dtfac;
 			this.workingV.y *= 0;
 			this.workingV.rotate(this.heading);
 			this.velocity.add(this.workingV);
 		}
 
-		this.velocity.scale(.98 * dtms);
+		this.velocity.scale(.98 * dtfac);
 	}
 
 
 
 
 
-	update(t, dtms, cycle){
-		if(this.offScreen) return false;
+	update(t, dtfac, cycle){
+//		if(this.offScreen) return false;
 		this.cyclicAccel = 0;
-		this.updateOthers(t, dtms, cycle);
+		this.updateOthers(t, dtfac, cycle);
 
 
 		if((this.state & SHIP_STATE_ANCHORED) == SHIP_STATE_ANCHORED){
-			this.anchorageUpdate(t, dtms, cycle);
+			this.anchorageUpdate(t, dtfac, cycle);
 		} 
 		else {
-			this.flightUpdate(t, dtms, cycle);
+			this.flightUpdate(t, dtfac, cycle);
 			this.workingV.copy(this.windV);
-			this.workingV.scale(dtms * this.props.windCatch);
+			this.workingV.scale(dtfac * this.props.windCatch);
 			this.position.add(this.workingV);
 		}
 
-		this.calcVerticality(t, dtms);
+		this.calcVerticality(t, dtfac);
 
 		this.position.add(this.velocity);
 		this.speed = this.velocity.length();
@@ -321,7 +324,7 @@ console.log(impulse);
 
 
 		for(let i=0;i<this.updateObjects.length; i++){
-			this.updateObjects[i].update(t, dtms);
+			this.updateObjects[i].update(t, dtfac);
 		}
 	}
 }

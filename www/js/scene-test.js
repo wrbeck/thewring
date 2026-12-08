@@ -111,13 +111,13 @@ class SceneTest extends Phaser.Scene {
 
 
 		this.Cam.add(this.playerShip);
-		this.Cam.follow(this.playerShip, distCamToShip, (cam, t, dtms)=>{
+		this.Cam.follow(this.playerShip, distCamToShip, (cam, t, dtfac)=>{
 			let lookAheadSign = Math.sign(this.playerShip.angularSpeed);
 			let lookAhead = 15 * Math.pow(2 * Math.abs(this.playerShip.angularSpeed), 1.25);
 			this.Cam.heading = this.playerShip.heading + lookAheadSign * lookAhead;
 			let smooth = .5;
 			if(this.playerShip.alt < 10) smooth = .02;
-			this.Cam.alt += (this.playerShip.alt + camOffset - this.Cam.alt) * smooth * dtms;
+			this.Cam.alt += (this.playerShip.alt + camOffset - this.Cam.alt) * smooth * dtfac;
 		});
 
 
@@ -174,22 +174,22 @@ this.cameras.main.setPostPipeline("FXWaterline");
 		this.cursor.dy += (ZEP.zoomInv * this.pointerV.y - this.cursor.dy) * .5;
 		this.cursor.setPosition(ZEP.zoomInv * game.config.halfWidth + this.cursor.dx, ZEP.zoomInv * game.config.halfHeight + this.cursor.dy);
 		if(this.paused) return;
-		let dtms = dt * .059999;//.016667;//.0599999;
+		let dtfac = dt * .059999;//.016667;//.0599999;
 		this.t += dt;
 		this.dt = dt;
 		this.cycle++;
 
-		this.ui.update(t, dtms, this.cycle);
+		this.ui.update(t, dtfac, this.cycle);
 
 		//update added-in functions
 		for(let i=0;i<this.updateFunctions.length; i++){
-			this[this.updateFunctions[i]](this.t, dtms, this.cycle);
+			this[this.updateFunctions[i]](this.t, dtfac, this.cycle);
 		}
 
 		this.playerShip.setWind(this.weather.windV);
-		this.playerShip.update(this.t, dtms);
-		this.playerChar.update(this.t, dtms);
-		this.Cam.update(this.t, dtms);
+		this.playerShip.update(this.t, dtfac);
+		this.playerChar.update(this.t, dtfac);
+		this.Cam.update(this.t, dtfac);
 
 
 //DEBUG / OPTIMIZE
@@ -197,7 +197,7 @@ this.cameras.main.setPostPipeline("FXWaterline");
 		for(let s=0;s<this.Cam.sets.length; s++){
 			let objects = this.Cam.objectSets[this.Cam.sets[s]];
 			for(let i=0;i<objects.length;i++){
-				if(objects[i].updates) objects[i].update(this.t, dtms, this.cycle);
+				if(objects[i].updates) objects[i].update(this.t, dtfac, this.cycle);
 			}
 		}
 	}

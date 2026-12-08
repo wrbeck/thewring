@@ -26,7 +26,7 @@ class Wave extends PhysObject360 {
 		this.body.setOrigin(.5, 0);
 	}
 
-	calcVerticality(t, dtms){
+	calcVerticality(t, dtfac){
 		let dv = this.bob(t);
 		this.alt = dv - 15;
 	}
@@ -92,8 +92,8 @@ class Wave extends PhysObject360 {
 		}
 	}
 
-	update(t, dtms, cycle){
-		super.update(t, dtms, cycle);
+	update(t, dtfac, cycle){
+		super.update(t, dtfac, cycle);
 	}
 }
 
@@ -229,8 +229,8 @@ class Waves {
 	}
 
 
-	update(t, dtms, cycle){
-		let  dt = dtms * 16.66667;
+	update(t, dtfac, cycle){
+		let  dt = dtfac * 16.66667;
 		for(let i=0;i<this.pool.length; i++){
 			if(!this.pool[i].updatePhase(dt)) this.reintroduce(this.pool[i]);
 		}

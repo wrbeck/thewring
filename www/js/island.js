@@ -2,7 +2,7 @@
 
 class Island extends Object360 {
 
-	constructor(scene, x, y, alt = 1, decalDistSq = 10000, tile = "isl-smooth (large2)", scale = 1){
+	constructor(scene, x, y, alt = 1, decalDistSq = 10000, tile = "roid1", scale = 1){
 		super(scene, x, y, alt, tile, scale);
 
 		this.active = false;
@@ -18,7 +18,7 @@ class Island extends Object360 {
 		this.offsetAlt = 0;
 		this.collisionRadius = .38;
 
-		this.body.setFrame("isl-smooth (medium2)");
+		this.body.setFrame("roid1");
 
 		Traits.canCollide(this, 0, COLLISIONS_LAND);
 		this.collidesAsCylinder = 4;
@@ -106,7 +106,7 @@ class Island extends Object360 {
 		}
 		
 		//hide to reveal player; distSq is < 10 * 10, player is at 10 * 10
-		if(bearingDist < 100){
+		if(bearingDist < this.scene.distCamToShipSq){
 			if(this.scene.Cam.checkAABB(this.scene.playerShip, this)){
 				this.setAlpha(.5);
 			}

@@ -11,12 +11,13 @@ const ShipsSettings = {
 		airEqualization: 0,
 		seaEqualization: 0,
 
-		angularAccel: 0,  //#
-		maxAngularSpeed: .006, //#
-		rudderResponsiveness: 0,
+		angularAccel: .4,  //#
+		maxAngularSpeed: .1, //#
+		rudderResponsiveness: .1,
 		maxRudder: .22,
-		keelGrip: .15,
-		maxPossibleSpd: .04, // used by UI speed needle
+		keelGrip: 1,
+		brakeFac: .02,
+		maxPossibleSpd: .4, // used by UI speed needle
 		hullDepth: 10,
 
 		throttleIncs: .25, // e.g. .25 would model 1/4 half 3/4 full   //#
@@ -27,10 +28,7 @@ const ShipsSettings = {
 
 		forwardAccel: 0,  //#
 		reverseAccel: 0,
-		forwardSeaAccel: 0,  //#
-		reverseSeaAccel: 0,
-		maxForwardSpeed: .1, 
-		maxForwardSeaSpeed: .025,
+		maxForwardSpeed: 1, 
 		waterline: 5, //px
 
 
