@@ -15,6 +15,7 @@ ZEPControls = {
 			this.motionV = new Phaser.Math.Vector2();
 			this.motionV.copy(this.startV);
 
+
 			let pointerSteering = true;
 			let startingLerp = .5;
 			let thrust = 0;
@@ -37,13 +38,15 @@ ZEPControls = {
 
 			this.viewMode = VIEWMODE_COCKPIT;
 			this.camOffset = 0;
-			this.distCamToShip = 0;
+			this.distCamToShip = 3;
+			this.distCamToShipSq = 9;
+			this.extDistCamToShip = 10;
 
 			this.toggleViewMode = function(){
 				if(this.viewMode == VIEWMODE_COCKPIT){
 					this.viewMode = VIEWMODE_EXTERNAL;
 					this.camOffset = 30;
-					this.distCamToShip = 10;
+					this.distCamToShip = this.extDistCamToShip;
 					this.distCamToShipSq = this.distCamToShip * this.distCamToShip;
 					this.Cam.setFollowDist(this.distCamToShip);
 					this.playerShip.setOnScreen();
@@ -51,8 +54,8 @@ ZEPControls = {
 				} else {
 					this.viewMode = VIEWMODE_COCKPIT;
 					this.camOffset = 0;
-					this.distCamToShip = -1;
-					this.distCamToShipSq = 1;
+					this.distCamToShip = 3;
+					this.distCamToShipSq = 9;
 					this.playerShip.setOffScreen();
 					this.Cam.setFollowDist(this.distCamToShip);
 				}

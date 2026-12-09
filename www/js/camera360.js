@@ -341,7 +341,7 @@ this.countCalc++;
 //				let scale = scaleFadeIn * Math.pow((100 / Math.max(bearing.dist, objects[i].minDistanceSq)), .5); 
 				let realDist = Math.sqrt(Math.max(objects[i].minDistanceSq, bearing.dist));
 				let scale = scaleFadeIn * (10/realDist);
-				if(scale > 1){
+				if(scale > 3){
 					objects[i].setOffScreen();
 					continue;					
 				}
@@ -384,24 +384,50 @@ this.countCalc++;
 			//still in timeout period
 			if(c.collisionTimouts[obj.collisionGroup] > this.scene.t) continue;
 
-			if(Math.abs(obj.camScale - c.camScale) < c.camScaleThreshold){
+			let camscale = c.camScale;
+			let camScaleThreshold = c.camScaleThreshold;
+
+			if(c.isPlayer && this.scene.viewMode == VIEWMODE_COCKPIT){
+				camscale = 3;
+				camScaleThreshold = .3;
+			}
+
+// if(obj.distSqToCam < this.scene.distCamToShipSq){
+// 	console.log("++++++++++++++++++");
+// }
+
+			if(Math.abs(obj.camScale - camscale) < camScaleThreshold){
+//console.log("CHECKING")		
+				let cbody = c.body;
+				let frameHW = cbody.frame.halfWidth;
+				let frameHH = cbody.frame.halfHeight;
 
 				if(c.isPlayer && obj.isIsland){
 					this.scene.islandNearPlayer(obj);
 				}
 
+				if(c.isPlayer && this.scene.viewMode == VIEWMODE_COCKPIT){
+					cbody = {x: game.config.halfWidth, y: game.config.halfHeight}
+					frameHW = c.cockpitVirtBody.halfWidth;
+					frameHH = c.cockpitVirtBody.halfHeight;
+				}
+
 				//check AABB overlap
 				let leftEdge = obj.body.x - obj.body.scaleX * obj.body.frame.halfWidth;
-				if(c.body.x + c.body.frame.halfWidth < leftEdge) continue;
+				if(cbody.x + frameHW < leftEdge) continue;
 				let rightEdge =  obj.body.x + obj.body.scaleX * obj.body.frame.halfWidth;
-				if(c.body.x - c.body.frame.halfWidth > rightEdge) continue;
+				if(cbody.x - frameHW > rightEdge) continue;
 				let topEdge = obj.body.y - obj.body.frame.halfHeight * obj.body.scaleY;
-				if(c.body.y + c.body.frame.halfHeight < topEdge) continue;
+				if(cbody.y + frameHH < topEdge) continue;
 				let bottomEdge = obj.body.y + obj.body.frame.halfHeight * obj.body.scaleY;
-				if(c.body.y - c.body.frame.halfHeight > bottomEdge) continue;
+				if(cbody.y - frameHH > bottomEdge) continue;
 
 				if(obj.hasPoly){
-					this.checkPolyCollision(c, obj);
+					let hitEdges;
+					if(this.scene.viewMode == VIEWMODE_COCKPIT){
+						hitEdges = c.cockpitVirtBody.hitEdges;
+					} else hitEdges= c.props.hitEdges;
+					this.checkPolyCollision(c, cbody, hitEdges, obj);
 				}
 //TODO: IMPLIMENT non poly  collision
 					
@@ -427,23 +453,22 @@ this.countCalc++;
 
 
 
-	checkPolyCollision(c, obj){
-		let poly;
-		if(obj.body.flipX) poly = this.world.flipPolys[obj.islandType][obj.polyIndex];
-		else poly = this.world.polys[obj.islandType][obj.polyIndex];
+	checkPolyCollision(c, cbody, hitEdges, obj){
 
-		let hitEdges = c.props.hitEdges;
+console.log("POLY^+_^+_^ CHECK")
+		let poly = this.world.polys[obj.islandType][obj.polyIndex];
 
 		//now check for pixel alpha
 		for(let i=0;i< hitEdges.length; i++){
 			// so distance + edge offset
-			let ctox = c.body.x + hitEdges[i].x;
-			let ctoy = c.body.y + hitEdges[i].y;
+			let ctox = cbody.x + hitEdges[i].x;
+			let ctoy = cbody.y + hitEdges[i].y;
 			let x = ctox - obj.body.x;
 			let y = ctoy - obj.body.y;
 			let scaleInv = 1/obj.body.scaleX;
-			x *= scaleInv;// * ZEP.zoomInv;
-			y *= scaleInv;// * ZEP.zoomInv;
+			x *= scaleInv;
+			y *= scaleInv;
+			if(obj.body.flipX) x *= -1;
 
 			if(poly.contains(x, y)){
 

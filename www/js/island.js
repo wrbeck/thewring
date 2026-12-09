@@ -107,7 +107,7 @@ class Island extends Object360 {
 		
 		//hide to reveal player; distSq is < 10 * 10, player is at 10 * 10
 		if(bearingDist < this.scene.distCamToShipSq){
-			if(this.scene.Cam.checkAABB(this.scene.playerShip, this)){
+			if(this.scene.viewMode == VIEWMODE_EXTERNAL && this.scene.Cam.checkAABB(this.scene.playerShip, this)){
 				this.setAlpha(.5);
 			}
 		} 

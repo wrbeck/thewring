@@ -99,36 +99,36 @@ class World {
 			let points = polyPointsSource[isl.frame]?.polygon;
 			let poly = new Phaser.Geom.Polygon(points);
 			this.polys.small.push(poly);
-			poly = new Phaser.Geom.Polygon(points);
-			Helpers.flipPoints(poly.points);
-			this.flipPolys.small.push(poly);
+			// poly = new Phaser.Geom.Polygon(points);
+			// Helpers.flipPoints(poly.points);
+			// this.flipPolys.small.push(poly);
 		}
 
 		for(let isl of this.currentBiome.medium){
 			let points = polyPointsSource[isl.frame]?.polygon;
 			let poly = new Phaser.Geom.Polygon(points);
 			this.polys.medium.push(poly);
-			poly = new Phaser.Geom.Polygon(points);
-			Helpers.flipPoints(poly.points);
-			this.flipPolys.medium.push(poly);
+			// poly = new Phaser.Geom.Polygon(points);
+			// Helpers.flipPoints(poly.points);
+			// this.flipPolys.medium.push(poly);
 		}
 
 		for(let isl of this.currentBiome.large){
 			let points = polyPointsSource[isl.frame]?.polygon;
 			let poly = new Phaser.Geom.Polygon(points);
 			this.polys.large.push(poly);
-			poly = new Phaser.Geom.Polygon(points);
-			Helpers.flipPoints(poly.points);
-			this.flipPolys.large.push(poly);
+			// poly = new Phaser.Geom.Polygon(points);
+			// Helpers.flipPoints(poly.points);
+			// this.flipPolys.large.push(poly);
 		}
 
 		for(let isl of this.currentBiome.veryLarge){
 			let points = polyPointsSource[isl.frame]?.polygon;
 			let poly = new Phaser.Geom.Polygon(points);
 			this.polys.veryLarge.push(poly);
-			poly = new Phaser.Geom.Polygon(points);
-			Helpers.flipPoints(poly.points);
-			this.flipPolys.veryLarge.push(poly);
+			// poly = new Phaser.Geom.Polygon(points);
+			// Helpers.flipPoints(poly.points);
+			// this.flipPolys.veryLarge.push(poly);
 		}
 
 		IsleWorld.init(this.mapSizeX, this.mapSizeY, config);
@@ -196,7 +196,7 @@ ZEP.storm = this.northStorm;
 				let cell = this.map[y][x];
 				if(cell.val !== 0){ //  && !cell.active){
 					//cell.active = true;
-					let isl = this.placeIsland(x + cell.xoff, y + cell.yoff, this.scene.floorAlt + 60, cell.type, cell.i, cell.flip, cell.scl);
+					let isl = this.placeIsland(x + cell.xoff, y + cell.yoff, this.scene.floorAlt, cell.type, cell.i, cell.flip, cell.scl);
 					this.inusePool.push(isl);
 				}
 			}

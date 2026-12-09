@@ -15,6 +15,8 @@ class Ship extends ShipObject {
 		this.wobbleDepth = 0;
 		this.leanDepth = 0;
 		this.waveAltYOffset = 85;
+
+		this.cockpitVirtBody = {x: 0, y: 0, halfWidth: 10, halfHeight: 10}
 	}
 
 
@@ -53,7 +55,22 @@ class Ship extends ShipObject {
 				this.hull = visComp;
 				this.hull.body.setFrame(this.hull.vis.center.frame);
 				this.body = this.hull.body;
-//				this.parts.push(this.body);
+				this.cockpitVirtBody.halfWidth = this.scene.extDistCamToShip * this.body.frame.halfWidth;
+				this.cockpitVirtBody.halfHeight = this.scene.extDistCamToShip * this.body.frame.halfHeight;
+				this.props.hitEdges = [
+					{x: -this.body.frame.halfWidth, y: 0}, 
+					{x: this.body.frame.halfWidth, y: 0},
+					{x: 0, y: -this.body.frame.halfHeight},
+					{x: 0, y: this.body.frame.halfHeight},
+				]
+				this.cockpitVirtBody.hitEdges = [
+					{x: -this.scene.extDistCamToShip * this.body.frame.halfWidth, y: 0}, 
+					{x: this.scene.extDistCamToShip * this.body.frame.halfWidth, y: 0},
+					{x: 0, y: -this.scene.extDistCamToShip * this.body.frame.halfHeight},
+					{x: 0, y: this.scene.extDistCamToShip * this.body.frame.halfHeight},
+				]
+
+
 		
 			} else if(0 && comp.isStern){
 				this.stern = visComp;

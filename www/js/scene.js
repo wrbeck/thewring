@@ -78,8 +78,10 @@ class Scene extends Phaser.Scene {
 		let fadeInDist = 2000;
 		let decalDist = 100;
 		let lightenDist = 100;
-		this.distCamToShip = 0;
-		this.distCamToShipSq = 0;
+		this.distCamToShip = 3;
+		this.distCamToShipSq = 9;
+		this.extDistCamToShip = 10;
+
 		this.camOffset = 0;//150;
 
 
