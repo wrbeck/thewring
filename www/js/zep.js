@@ -44,14 +44,14 @@ var ZEP = {
 
 
 	start(){
-		let idealW = 600;
-		let idealH = 400;
+//		let idealW = 600;
+//		let idealH = 400;
 
 		// let w = Math.floor(window.innerWidth / idealW);
 		// let h = Math.floor(window.innerHeight / idealH);
 		// let z =  Math.min(w, h);
 		let z = 1;
-		// if(window.innerWidth > 1440) z= 2;
+		if(window.innerWidth > 1440) z= 2;
 		ZEP.zoom  = z;
 		ZEP.zoomInv = 1/z;
 		// z = 1; //so instead, we'll set the main phaser cam to zoom in to ZEP.zoom, but keep the rendering 1:1
@@ -59,8 +59,8 @@ var ZEP = {
 
 
 
-		// let idealW = Math.floor(window.innerWidth / z);
-		// let idealH = Math.floor(window.innerHeight / z);
+		let idealW = 600 * z;// Math.floor(window.innerWidth / z);
+		let idealH = 400 * z;//Math.floor(window.innerHeight / z);
 
 		var config = {
 			type: Phaser.AUTO,

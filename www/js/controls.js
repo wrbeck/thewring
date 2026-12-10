@@ -8,7 +8,7 @@ ZEPControls = {
 		scene.addShipControls = function(){
 			this.testKeyDown = false;
 
-			this.horizontalSensitivity = .0001;
+			this.horizontalSensitivity = .0002;
 			this.deadZone = 10;
 			this.pointerV = new Phaser.Math.Vector2();
 			this.startV = new Phaser.Math.Vector2(game.config.width * .5, game.config.height * .5);
@@ -176,7 +176,7 @@ console.log(e.keyCode)
 
 				if(pointerSteering){
 					let distX = this.motionV.x - this.startV.x;
-					let distXMag = Math.abs(distX);
+					let distXMag = Math.abs(distX * ZEP.zoomInv);
 					let xAmt = (distXMag - this.deadZone) * this.horizontalSensitivity;
 					xAmt = Phaser.Math.Clamp(xAmt, 0 , 1);
 					let distY = this.motionV.y - this.startV.y;

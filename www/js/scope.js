@@ -17,9 +17,9 @@ const Scope = {
 		this.compassNeedleLen = 20;
 		this.compassCenter = {x: game.config.width * .5, y: ZEP.bounds.bottom - 50};
 
-		this.bg = this.scene.add.image(game.config.halfWidth, game.config.height, "uisprites", "scopebg");
-		ZEP.toUI(this.bg);
-		this.bg.setOrigin(.5, 1);
+		// this.bg = this.scene.add.image(game.config.halfWidth, game.config.height, "uisprites", "scopebg");
+		// ZEP.toUI(this.bg);
+		// this.bg.setOrigin(.5, 1);
 
 		this.pool = [];
 		for(let i=0;i<200;i++){

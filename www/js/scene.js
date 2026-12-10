@@ -12,6 +12,7 @@ const SCENE_MODE_RAPPEL = 5;
 class Scene extends Phaser.Scene {
     constructor(options){
 		super(options);
+		this.workingV = new Phaser.Math.Vector2();
 		ZEP.scene = this;
 		s = this;
 
@@ -63,7 +64,7 @@ class Scene extends Phaser.Scene {
 	}
 
 	create (){
-		this.cameras.main.setBackgroundColor("rgba(31, 29, 39, 9)");
+		this.cameras.main.setBackgroundColor(0x001a24);
 		this.cameras.main.setZoom(ZEP.zoom);
 		this.uiCam = this.cameras.add();
 		this.uiCam.setZoom(ZEP.zoom);
@@ -85,16 +86,18 @@ class Scene extends Phaser.Scene {
 		this.camOffset = 0;//150;
 
 
-		this.input.setDefaultCursor('url(assets/blank_cursor.png), pointer');
-		this.cursor = this.add.sprite(0, 0,"sprites", "cursor (aim)");
-		this.cursor.setDepth(ZEP_DEPTH_CURSOR);
-		this.cursor.dx = 0;
-		this.cursor.dy = 0;
 
 		this.Cam = new Camera360(this, this.cameras.main, {fov: 2.5, fadeInDist: fadeInDist, horizon: horizonDist, lightenDist: lightenDist});
 		this.Cam.alt = 0;
 
 		this.ui = new UI(this, this.Cam);
+
+		this.input.setDefaultCursor('url(assets/blank_cursor.png), pointer');
+		this.cursor = this.add.sprite(0, 0,"sprites", "cursor (aim)");
+		ZEP.toAction(this.cursor);
+		this.cursor.setDepth(ZEP_DEPTH_CURSOR);
+		this.cursor.dx = 0;
+		this.cursor.dy = 0;
 
 
 		this.world = new World(this, this.Cam);
@@ -118,12 +121,12 @@ class Scene extends Phaser.Scene {
 		// this.clouds.placeBank(2000, centerPos, this.mainCloudAlt, this.world.mapRadius + 100);
 
 
-		this.playerShip = new Ship(this, startingPos.x, startingPos.y, this.mainCloudAlt, "modern (bow)");
+		this.playerShip = new Ship(this, startingPos.x, startingPos.y, this.mainCloudAlt, "ship1-hull");
 		this.playerShip.loadConfig(ZEP.saves.data.ships[0]);
 		this.playerShip.resetConfig();
 		this.playerShip.buildComponents();
 		this.playerShip.alwaysActive = true;
-		Traits.hasAnchor(this.playerShip, this);
+//		Traits.hasAnchor(this.playerShip, this);
 
 
 		this.playerShip.isPlayer = true;
@@ -136,17 +139,34 @@ class Scene extends Phaser.Scene {
 		// this.playerChar.setShipPart(this.playerShip, this.playerShip.hull);
 		// this.Cam.add(this.playerChar);
 
-
+		this.camAngle = 0;
 
 		this.Cam.add(this.playerShip);
 		this.Cam.follow(this.playerShip, this.distCamToShip, (cam, t, dtfac)=>{
 			let lookAheadSign = Math.sign(this.playerShip.angularSpeed);
 			let lookAhead = 15 * Math.pow(2 * Math.abs(this.playerShip.angularSpeed), 1.25);
+
 			this.Cam.heading = this.playerShip.heading + lookAheadSign * lookAhead;
 			let smooth = .1;
 			if(this.playerShip.alt < 50) smooth = .02;
 			else if(this.playerShip.alt > 100) smooth = .4;
 			this.Cam.alt += (this.playerShip.alt + this.camOffset - this.Cam.alt) * smooth * dtfac;
+			
+			let nowAngle = 0;
+
+			if(this.viewMode == VIEWMODE_COCKPIT){
+				let angle = 2* lookAhead;
+				this.camAngle += angle - this.camAngle;
+				
+				nowAngle = this.camAngle;
+				if(lookAheadSign > 0){
+					nowAngle = 2 * Math.PI - nowAngle;
+				}
+			} else {
+				this.camAngle = 0;
+				nowAngle = 0;
+			}
+			this.cameras.main.rotateTo(nowAngle, true,0, "Linear", true);
 		});
 
 
@@ -218,8 +238,19 @@ class Scene extends Phaser.Scene {
 		this.cycle++;
 
 		this.updateControls(t, dtfac);
-		this.cursor.dx += (ZEP.zoomInv * this.pointerV.x - this.cursor.dx) * .5;
-		this.cursor.dy += (ZEP.zoomInv * this.pointerV.y - this.cursor.dy) * .5;
+		this.cursor.dx = (this.pointerV.x - game.config.halfWidth) * ZEP.zoomInv + this.cameras.main.worldView.centerX;
+		this.cursor.dy = (this.pointerV.y - game.config.halfHeight) * ZEP.zoomInv + this.cameras.main.worldView.centerY;
+		if(this.camAngle !== 0){
+			this.workingV.setTo(this.cursor.dx, this.cursor.dy);
+			this.workingV.x -= game.config.halfWidth;
+			this.workingV.y -= game.config.halfHeight;
+			let angle = this.pointerV.x > game.config.halfWidth ? this.camAngle : -this.camAngle;
+			this.workingV.rotate(angle);
+			this.workingV.x += game.config.halfWidth;
+			this.workingV.y += game.config.halfHeight;
+			this.cursor.dx = this.workingV.x;
+			this.cursor.dy = this.workingV.y;
+		}
 		this.cursor.setPosition(this.cursor.dx, this.cursor.dy);
 
 		this.world.update(this.t, dtfac, this.cycle);

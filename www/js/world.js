@@ -12,11 +12,12 @@ class World {
 
 		this.workingV = new Phaser.Math.Vector2();
 
-		this.sky = scene.add.image(game.config.halfWidth, game.config.halfHeight, "sprites", "bg-purple");
-		this.sky.setDepth(-99888888);
-		// this.sky.scaleX = game.config.width / 600;
-		// this.sky.scaleY = game.config.height / 400;
-		ZEP.toAction(this.sky);
+//		this.sky = scene.add.image(game.config.halfWidth, game.config.halfHeight, "sprites", "bg-purple");
+		// this.sky.setScale(2);
+		// this.sky.setDepth(-99888888);
+		// // this.sky.scaleX = game.config.width / 600;
+		// // this.sky.scaleY = game.config.height / 400;
+		// ZEP.toAction(this.sky);
 
 
 		// //this is the circle that we check to see if something from world grid needs loading
@@ -152,11 +153,9 @@ canvas = false;
 	popDistantObjects(pos, horizon = 100){
 		let everyThous = pos.x * .001;
 		let angle = -1.5708 - everyThous * .25;
-		this.northStorm = new Object360Horizon(this.scene, angle, ZEP.bounds.centery, 0, horizon - 10, "bg- (greatStorm)", 1);
-		this.northStorm.body.setOrigin(.5, 1);
+		this.northStorm = new Object360Horizon(this.scene, angle, ZEP.bounds.centery, 0, 100, "galaxy1", 1);
+		this.northStorm.body.setOrigin(.5);
 		this.northStorm.setFixedDepth(-99888888);
-ZEP.storm = this.northStorm;
-		//obj.setFixedPosition(this.cam, game.config.halfHeight, 0, -500); // game.config.halfHeight
 		this.distanceObjs.push(this.northStorm);
 		this.cam.addSet("distantObjs", this.distanceObjs);
 	}
