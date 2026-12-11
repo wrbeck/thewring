@@ -13,7 +13,7 @@ const ShipsSettings = {
 
 		angularAccel: .4,  //#
 		maxAngularSpeed: .1, //#
-		rudderResponsiveness: .1,
+		rudderResponsiveness: 1,
 		maxRudder: .22,
 		keelGrip: 1,
 		brakeFac: .02,

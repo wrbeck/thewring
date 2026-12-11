@@ -1,0 +1,72 @@
+
+
+This ship is going to be trouble.
+
+The scrapy bot that sold it to me was trouble, so I should have known.
+
+"She's got a great qkeel, special kit. Ancient Tech." 
+
+He was some crazy stack of solid state, talk about ancient tech. 
+
+But the price was right, so here I am. And I got to keep moving. Got to prep for another jump.
+
+
+
+...
+
+There, at least some of my logs from my last wreck got transfered. These'll be
+a laugh when this qkeel fails and I'm stuck drifting for eons.
+
+
+
+Dialog rec - Skim's Shipyard - sd73411-9:
+
+Skim: "Welcome my friend! I got a ship for any situation! Speed, stealth, strength, what you need?"
+
+$: "All of those, speed, stealth and strength. And ... uh ... a Wring Drive."
+
+Skim: "Oh I read you. You're running, running for sure ... maybe from the Aftersapiens, maybe from the Analogs."
+
+$: "Who or what I'm running from is none of your business."
+
+Skim: "True, true. My business is selling ships to those who can afford them. And by the looks of you, my friend: you can afford very little."
+
+$: "Well then something with just the Wring Drive."
+
+Skim: "Problem is, there's no market for Wring Drives. You know: one jump and all the nations are on you."
+
+$: "Let me worry about that."
+
+Skim: "Well then, I do have something others keep passing on."
+
+$: "Sounds promising."
+
+Skim: "She's got a great qkeel, special kit. Ancient Tech." 
+
+$: "But the Wring Drive: does it work?"
+
+Skim: "Oh yeah, with a few simple repairs. You'll be able to fix her up. What's great about this qkeel ..."
+
+$: "Does it work reliably?"
+
+Skim: "It will. Now listen, the qkeel, it can repel the ecliptic plane. 3rd dimensional stuff. Wild riding."
+
+$: "What are you talking about? No one get's anywhere if they're off the ecliptic plane. How would you steer? How would ..."
+
+Skim: "Look I never tried it for more than a minute. Scared the capacitance out of me. But it'll do it!"
+
+$: "But it'll stay on the plane, too, right? It can syphon EVE? I can't be running out of juice in the middle of a fi... in a tough spot."
+
+Skim: "Oh sure. with a few more simple repairs. The qkeel will hold the plane okay for now."
+"So what do you say?"
+
+ ---EOF
+
+
+
+Qkeel: a vital component for all vessels. The quantum keel system gathers energy from the fundamental fields of existence that are intensified by quantum gravity along the ecliptic plane of any solar system. A well-tuned qkeel can quickly reenergize ship capacitors. This process has a unique side-effect due to conservation of momentum that forces the keel and ship to reorient their own momentum. The result is that the ship can manouver along the surface of the ecliptic plane much as a terrestial vessel on water.
+
+All vessels require a qkeel in order to make space travel between destinations viable for finite durations. 
+Though it is postuated that early space travel, as attempted by prerobotic biological entities, used chemical propulsion, such travel would have been greatly hindered by the need to carry all required fuel for each journey. This would necessitate planning precise trajectories far in advance of a journey. Furthermore, traveling off of the ecliptic plane in arbitrary 3 dimension would be extremely disorienting, especially for biological creatures. Most scholars regard these ideas as mythological in nature, and point to fanciful imagery of rockets in the archeological record as proof that space travel could only have begun in the post biological sentient epoch.
+
+ EVE: ecliptic vacuum energy

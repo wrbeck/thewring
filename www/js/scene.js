@@ -178,7 +178,7 @@ class Scene extends Phaser.Scene {
 
 		this.world.loadAll();
 		this.Cam.addSet("islands", this.world.inusePool);
-
+		this.ui.init();
 
 //		this.weather.init(distCamToShip);
 
@@ -227,6 +227,10 @@ class Scene extends Phaser.Scene {
 		this.lightness -= 10;
 	}
 
+	postRenderInit(){
+		if(this.viewMode == VIEWMODE_COCKPIT) this.ui.showCockpit();
+	}
+
 
 
 	update(t, dt){
@@ -236,6 +240,8 @@ class Scene extends Phaser.Scene {
 		this.t += dt;
 		this.dt = dt;
 		this.cycle++;
+
+		if(this.cycle == 2) this.postRenderInit();
 
 		this.updateControls(t, dtfac);
 		this.cursor.dx = (this.pointerV.x - game.config.halfWidth) * ZEP.zoomInv + this.cameras.main.worldView.centerX;

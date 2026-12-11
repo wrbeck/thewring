@@ -15,23 +15,34 @@ const Scope = {
 		this.graphics.setDepth(9999999);
 		this.compassColor = 0xff0000;
 		this.compassNeedleLen = 20;
-		this.compassCenter = {x: game.config.width * .5, y: ZEP.bounds.bottom - 50};
+		this.compassCenter = {x: game.config.halfWidth, y: game.config.halfHeight};
+		this.dotPtr = -1;
 
-		// this.bg = this.scene.add.image(game.config.halfWidth, game.config.height, "uisprites", "scopebg");
-		// ZEP.toUI(this.bg);
-		// this.bg.setOrigin(.5, 1);
+		this.maxDist = 75;
+		this.screenoffset = 50;
 
 		this.pool = [];
-		for(let i=0;i<200;i++){
+		for(let i=0;i<2000;i++){
 			let p = this.scene.add.image(0, 0, "uisprites", "dot");
 			ZEP.toUI(p);
+			this.pool.push(p);
 		}
+
+		this.shipDot = this.scene.add.image(0, 0, "uisprites", "shipdot");
+		ZEP.toUI(this.shipDot);
 	},
 
 
 	trackObjects(objArray){
-		
+		this.objects = objArray;	
 	},
+
+	setCenter(pt){
+		this.compassCenter.x = pt.x;
+		this.compassCenter.y = pt.y;
+		this.shipDot.setPosition(pt.x, pt.y + this.screenoffset);
+	},
+
 
 	update(t, dtfac){
 		this.graphics.clear();
@@ -39,21 +50,40 @@ const Scope = {
 		//vector pointing up is always player facing dir
 
 		//delta to rotate everything is this:
-		let dh = -this.scene.playerShip.heading;
-
+		let dh = -Phaser.Math.Angle.Wrap(this.scene.playerShip.heading);
 
 		//go thru all tracked objects
+		for(let i=0;i<this.objects.length; i++){
+			this.dotPtr++;
+			if(this.dotPtr == this.pool.length) this.dotPtr = 0;
 
-		//get vector to playership
-		
+			let obj = this.objects[i];
 
-		//rotate by dh
+			//get vector to playership
+			this.workingV.copy(obj.position);
+			this.workingV.subtract(this.scene.playerShip.position);
 
-		//add to actual center of scope
+			//rotate by dh
+			this.workingV.rotate(dh - .5 * Math.PI);
 
-		//plot item or place sprite
+			//add to actual center of scope
+			this.workingV.scale(.4);
+
+			let dist = this.workingV.length();
+			if(dist > this.maxDist){
+				continue;
+			}
 
 
+			let incline = this.workingV.y + 200;
+			this.workingV.y *= .5 * (1 + incline * .001);
+
+			this.workingV.add(this.compassCenter);
+			this.workingV.y += this.screenoffset;
+
+			//plot item or place sprite
+			this.pool[this.dotPtr].setPosition(this.workingV.x, this.workingV.y);
+		}
 
 
 

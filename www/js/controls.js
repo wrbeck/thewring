@@ -9,14 +9,14 @@ ZEPControls = {
 			this.testKeyDown = false;
 
 			this.horizontalSensitivity = .0002;
-			this.deadZone = 10;
+			this.deadZone = 3;
 			this.pointerV = new Phaser.Math.Vector2();
 			this.startV = new Phaser.Math.Vector2(game.config.width * .5, game.config.height * .5);
 			this.motionV = new Phaser.Math.Vector2();
 			this.motionV.copy(this.startV);
 
 
-			let pointerSteering = true;
+			let pointerSteering = false;
 			let startingLerp = .5;
 			let thrust = 0;
 			let braking = false;
@@ -28,12 +28,17 @@ ZEPControls = {
 			this.playerKeys = [
 				//87 = W
 				{keyCode: 87, isdown: false, down: ()=>{ thrust = 1;}, up: () => {thrust = 0;}},
-				//83 =s
+				//83 = S
 				{keyCode: 83, isdown: false, down: ()=>{ braking = true;}, up: () => {braking = false;}},
 				//86 = V
 				{keyCode: 86, isdown: false, down: ()=>{}, up: ()=>{ this.toggleViewMode();}},
-				//18 = M
+				//77 = M
 				{keyCode: 77, isdown: false, down: ()=>{}, up: ()=>{ this.togglePtrSteering();}},
+				//65 = A
+				{keyCode: 65, isdown: false, down: ()=>{ rudder = -.1;}, up: ()=>{ rudder = 0;}},
+				//68 = D
+				{keyCode: 68, isdown: false, down: ()=>{ rudder = .1;}, up: ()=>{ rudder = 0;}},
+
 			]
 
 			this.viewMode = VIEWMODE_COCKPIT;
@@ -89,11 +94,10 @@ ZEPControls = {
 			this.setSteeringMethod();
 			
 			this.input.on("pointerdown", (e)=> {
-console.log(e);
-				let x = e.x;// - game.config.halfWidth;
-				let y = e.y;// - game.config.halfHeight;
-				this.pointerV.setTo(x, y);
-				this.motionV.setTo(x, y);
+				// let x = e.x;// - game.config.halfWidth;
+				// let y = e.y;// - game.config.halfHeight;
+				// this.pointerV.setTo(x, y);
+				// this.motionV.setTo(x, y);
 			});
 
 			this.input.on("pointermove", (e) => {
@@ -179,16 +183,12 @@ console.log(e.keyCode)
 					let distXMag = Math.abs(distX * ZEP.zoomInv);
 					let xAmt = (distXMag - this.deadZone) * this.horizontalSensitivity;
 					xAmt = Phaser.Math.Clamp(xAmt, 0 , 1);
-					let distY = this.motionV.y - this.startV.y;
-
+					//xAmt = Math.pow(xAmt, .8);
 					this.playerShip.setRudder(Math.sign(distX) * xAmt);
 
-					if(0){
-						let yokeAmt = Math.abs(distY);
-						yokeAmt = Phaser.Math.Clamp(yokeAmt - this.deadZone, 0, 500);
-						if(distY < 0) this.playerShip.climb(yokeAmt * this.horizontalSensitivity);
-						else this.playerShip.descend(yokeAmt * this.horizontalSensitivity);
-					}
+					let distY = this.motionV.y - this.startV.y;
+
+
 					this.motionV.lerp(this.pointerV, startingLerp * dtfac);
 
 					//gradually move to a faster responsiveness
@@ -200,12 +200,12 @@ console.log(e.keyCode)
 				}
 				
 				else {
-					let fac = .02;
+					let fac = .04;
 					let rate = Math.abs(realRudder);
-					if(rate < .1) fac = .00125;
-					else if(rate < .25) fac = .003;
-					else if(rate < .5) fac= .01;
-					if(rudder == 0) fac *= 10;
+					if(rate < .1) fac = .0025;
+					else if(rate < .25) fac = .006;
+					else if(rate < .5) fac= .02;
+					if(rudder == 0) fac *= 20;
 					realRudder += (rudder - realRudder) * fac * dtfac;
 					//else realRudder += (0 - realRudder) * .05 * 2 *dtfac;
 					realRudder = Phaser.Math.Clamp(realRudder, -1, 1);
@@ -219,7 +219,7 @@ console.log(e.keyCode)
 					firing = false;
 					let target = this.world.checkScreenAABB(this.cursor, {w: 2, h: 2});
 					if(false === target){
-console.log("FLASE TARGET")
+console.log("FalSE TARGET")
 					} else {
 						console.log(target);
 					}

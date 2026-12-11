@@ -6,27 +6,24 @@ SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprite
 
 ::::TO DO::::
 
-- restore toggable flight mode (just press M)
-- reverse thrust
+- scope
 
 
-- try  cockpit mode in branch 
-- cockpit view and cam; island changes alpha when
+- move new inventory into this game
+
+
+- visually needs local bright source?
+
+- test gravity on roids: how does it look if they don't collide with one another
 
 
 - how deal with altitude?
 
-- scope
-
 - is biome collision radius being used?
-
-- fix flip poly's; remove biome hardwired poly sets
 
 - compass: instead of wind show direction and mag of motion
 		ALSO full on scope
 
-
-- move new inventory into this game
 
 - fix biome sys to really use biome.js for noise config options
 
@@ -35,6 +32,8 @@ SPRITE BUILD CMD: aseprite -b --split-layers ship-llax.aseprite --save-as sprite
 
 - ? use terminal?
 
+- line to shape indicate depth of move steering (or somethign else?) 
+
 
 
 
@@ -42,10 +41,6 @@ SHIP CLASS: needs methods for using facing or rear-facing sprite variants
 
 
 
-::::SCALE::::
-game renders 1:1, no zoom
- island masses, clouds ships are doubled
- when you dock, cam zooms to the  1:1 distance for chars/buildings
 
 
 
